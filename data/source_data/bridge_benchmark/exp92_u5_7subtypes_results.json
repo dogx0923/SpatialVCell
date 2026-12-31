@@ -1,0 +1,314 @@
+{
+  "elapsed_min": 42.55,
+  "registered_subtypes_v22": [
+    "arterial_ec",
+    "b_cell",
+    "cd14_mono",
+    "cd4_t",
+    "cd8_t",
+    "nk_cell",
+    "venous_ec"
+  ],
+  "live_router_zero_drift": 0.0,
+  "live_router_ruxolitinib_l2_new3": {
+    "cd8_t": 6.0317,
+    "nk_cell": 5.3117,
+    "b_cell": 6.1817
+  },
+  "subtypes": {
+    "cd8_t": {
+      "step_a_i4096": {
+        "mlm_top5_before": 0.6595,
+        "mlm_top5_after": 0.7194,
+        "collectri_hits_top500": 61,
+        "lora_domain_md5": "5ad70ece255ec5c9b506acf0f7b2cf5f"
+      },
+      "op3_unseen_scaffold_5fold": {
+        "arena": "op3_unseen_scaffold",
+        "n_folds": 5,
+        "b3_ridge": {
+          "dx_r_Top50": {
+            "mean": 0.6068,
+            "std": 0.0377
+          },
+          "PDS_WithinSubtype": {
+            "mean": 0.6988,
+            "std": 0.0355
+          },
+          "DEG_DirAcc": {
+            "mean": 0.7975,
+            "std": 0.0157
+          },
+          "zero_drift": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "ours_i4096": {
+          "dx_r_Top50": {
+            "mean": 0.6145,
+            "std": 0.0388
+          },
+          "PDS_WithinSubtype": {
+            "mean": 0.7318,
+            "std": 0.0415
+          },
+          "DEG_DirAcc": {
+            "mean": 0.8011,
+            "std": 0.0175
+          },
+          "zero_drift": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "paired_p_dx50": 0.006654,
+        "beats_b3_ridge": true
+      },
+      "parse10m_unseen_cytokine_5fold": {
+        "arena": "parse10m_unseen_cytokine",
+        "n_folds": 5,
+        "b3_ridge": {
+          "dx_r_Top50": {
+            "mean": 0.7546,
+            "std": 0.0125
+          },
+          "PDS_WithinSubtype": {
+            "mean": 0.5412,
+            "std": 0.0488
+          },
+          "DEG_DirAcc": {
+            "mean": 0.9099,
+            "std": 0.0047
+          },
+          "zero_drift": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "ours_i4096": {
+          "dx_r_Top50": {
+            "mean": 0.7542,
+            "std": 0.0127
+          },
+          "PDS_WithinSubtype": {
+            "mean": 0.5431,
+            "std": 0.0501
+          },
+          "DEG_DirAcc": {
+            "mean": 0.9093,
+            "std": 0.0056
+          },
+          "zero_drift": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "paired_p_dx50": 0.500012,
+        "paired_p_pds": 0.704,
+        "beats_b3_ridge": false
+      },
+      "bundle_size_mb": 16.645,
+      "both_arenas_beat_b3_ridge": false
+    },
+    "nk_cell": {
+      "step_a_i4096": {
+        "mlm_top5_before": 0.699,
+        "mlm_top5_after": 0.7237,
+        "collectri_hits_top500": 75,
+        "lora_domain_md5": "06091bee64265f4335eb3d4c361a3be0"
+      },
+      "op3_unseen_scaffold_5fold": {
+        "arena": "op3_unseen_scaffold",
+        "n_folds": 5,
+        "b3_ridge": {
+          "dx_r_Top50": {
+            "mean": 0.5147,
+            "std": 0.0406
+          },
+          "PDS_WithinSubtype": {
+            "mean": 0.5481,
+            "std": 0.0212
+          },
+          "DEG_DirAcc": {
+            "mean": 0.7514,
+            "std": 0.0192
+          },
+          "zero_drift": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "ours_i4096": {
+          "dx_r_Top50": {
+            "mean": 0.5248,
+            "std": 0.0363
+          },
+          "PDS_WithinSubtype": {
+            "mean": 0.5578,
+            "std": 0.0179
+          },
+          "DEG_DirAcc": {
+            "mean": 0.7569,
+            "std": 0.0184
+          },
+          "zero_drift": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "paired_p_dx50": 0.052795,
+        "paired_p_pds": 0.350621,
+        "beats_b3_ridge": true
+      },
+      "parse10m_unseen_cytokine_5fold": {
+        "arena": "parse10m_unseen_cytokine",
+        "n_folds": 5,
+        "b3_ridge": {
+          "dx_r_Top50": {
+            "mean": 0.6988,
+            "std": 0.012
+          },
+          "PDS_WithinSubtype": {
+            "mean": 0.5556,
+            "std": 0.0382
+          },
+          "DEG_DirAcc": {
+            "mean": 0.8725,
+            "std": 0.003
+          },
+          "zero_drift": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "ours_i4096": {
+          "dx_r_Top50": {
+            "mean": 0.6983,
+            "std": 0.0119
+          },
+          "PDS_WithinSubtype": {
+            "mean": 0.5529,
+            "std": 0.0427
+          },
+          "DEG_DirAcc": {
+            "mean": 0.8723,
+            "std": 0.0034
+          },
+          "zero_drift": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "paired_p_dx50": 0.09567,
+        "paired_p_pds": 0.596476,
+        "beats_b3_ridge": false
+      },
+      "bundle_size_mb": 16.645,
+      "both_arenas_beat_b3_ridge": false
+    },
+    "b_cell": {
+      "step_a_i4096": {
+        "mlm_top5_before": 0.6577,
+        "mlm_top5_after": 0.7222,
+        "collectri_hits_top500": 156,
+        "lora_domain_md5": "3ecfef50cf1ccddde312c0708e368241"
+      },
+      "op3_unseen_scaffold_5fold": {
+        "arena": "op3_unseen_scaffold",
+        "n_folds": 5,
+        "b3_ridge": {
+          "dx_r_Top50": {
+            "mean": 0.5683,
+            "std": 0.0267
+          },
+          "PDS_WithinSubtype": {
+            "mean": 0.5639,
+            "std": 0.0264
+          },
+          "DEG_DirAcc": {
+            "mean": 0.786,
+            "std": 0.0209
+          },
+          "zero_drift": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "ours_i4096": {
+          "dx_r_Top50": {
+            "mean": 0.5815,
+            "std": 0.0338
+          },
+          "PDS_WithinSubtype": {
+            "mean": 0.5861,
+            "std": 0.0379
+          },
+          "DEG_DirAcc": {
+            "mean": 0.7897,
+            "std": 0.0261
+          },
+          "zero_drift": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "paired_p_dx50": 0.196299,
+        "paired_p_pds": 0.077684,
+        "beats_b3_ridge": true
+      },
+      "parse10m_unseen_cytokine_5fold": {
+        "arena": "parse10m_unseen_cytokine",
+        "n_folds": 5,
+        "b3_ridge": {
+          "dx_r_Top50": {
+            "mean": 0.7216,
+            "std": 0.0121
+          },
+          "PDS_WithinSubtype": {
+            "mean": 0.5484,
+            "std": 0.0558
+          },
+          "DEG_DirAcc": {
+            "mean": 0.894,
+            "std": 0.0043
+          },
+          "zero_drift": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "ours_i4096": {
+          "dx_r_Top50": {
+            "mean": 0.7219,
+            "std": 0.0107
+          },
+          "PDS_WithinSubtype": {
+            "mean": 0.5458,
+            "std": 0.0405
+          },
+          "DEG_DirAcc": {
+            "mean": 0.8948,
+            "std": 0.005
+          },
+          "zero_drift": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "paired_p_dx50": 0.826551,
+        "paired_p_pds": 0.845118,
+        "beats_b3_ridge": true
+      },
+      "bundle_size_mb": 16.645,
+      "both_arenas_beat_b3_ridge": true
+    }
+  },
+  "gate5_model_checks": {
+    "n_subtypes_eq_7": true,
+    "all_3_beat_b3_ridge_op3": true,
+    "all_3_beat_b3_ridge_parse10m": false,
+    "zero_drift_exact_0": true
+  },
+  "polish_elapsed_min": 28.37
+}

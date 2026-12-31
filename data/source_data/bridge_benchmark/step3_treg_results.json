@@ -1,0 +1,379 @@
+{
+  "subtype": "treg",
+  "data_summary": {
+    "subtype": "treg",
+    "op3_cells": 7652,
+    "op3_ctrl_cells": 1511,
+    "op3_unique_drugs": 141,
+    "parse10m_cells": 1314,
+    "parse10m_ctrl_cells": 76,
+    "parse10m_unique_cytokines": 90,
+    "step_a_atlas_cells": 1587,
+    "step_a_extra_pbmc_tregs": 0,
+    "n_universe_genes": 5138,
+    "n_eval_genes": 2000,
+    "int_frac": 1.0
+  },
+  "step_a": {
+    "mlm_top5_before": 0.7362,
+    "mlm_top5_after": 0.7604,
+    "collectri_hits_top500": 143,
+    "lora_domain_md5": "6f26802a80b764620c6f4bd956153f62"
+  },
+  "pilot_fold0_18drugs": {
+    "arena": "OP3_144_Drugs_Pilot18",
+    "pilot_mode": true,
+    "n_folds": 1,
+    "b3_ridge": {
+      "dx_r_Top50": {
+        "mean": 0.6177,
+        "std": 0.0
+      },
+      "PDS_WithinSubtype": {
+        "mean": 0.6176,
+        "std": 0.0
+      },
+      "DEG_DirAcc": {
+        "mean": 0.7972,
+        "std": 0.0
+      },
+      "zero_drift": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "ours_i4096": {
+      "dx_r_Top50": {
+        "mean": 0.6299,
+        "std": 0.0
+      },
+      "PDS_WithinSubtype": {
+        "mean": 0.6242,
+        "std": 0.0
+      },
+      "DEG_DirAcc": {
+        "mean": 0.802,
+        "std": 0.0
+      },
+      "zero_drift": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "paired_p_dx50": 1.0,
+    "paired_p_pds": 1.0,
+    "beats_b3_ridge": true,
+    "gate3_pass": true,
+    "sample_logs": [
+      {
+        "pert_name": "Linagliptin",
+        "group_key": "op3::SRTP0006404::Donor 1",
+        "ridge_dx50": 0.3367,
+        "ours_dx50": 0.3883,
+        "pred_l2": 1.4987,
+        "true_l2": 3.1175
+      },
+      {
+        "pert_name": "Dovitinib",
+        "group_key": "op3::SRTP0006406::Donor 1",
+        "ridge_dx50": 0.4421,
+        "ours_dx50": 0.5145,
+        "pred_l2": 1.2853,
+        "true_l2": 3.8197
+      }
+    ],
+    "per_fold_ours": [
+      {
+        "dx_r_Top50": 0.6298627410138866,
+        "dx_r_Top200": 0.5772810282413036,
+        "PDS_WithinSubtype": 0.6241830065359477,
+        "DEG_DirAcc": 0.8019999999999999,
+        "Energy_Dist": 0.6861971001055647,
+        "zero_drift": 0.0
+      }
+    ],
+    "per_fold_ridge": [
+      {
+        "dx_r_Top50": 0.6177140261497955,
+        "dx_r_Top200": 0.5582945016949402,
+        "PDS_WithinSubtype": 0.6176470588235294,
+        "DEG_DirAcc": 0.7971999999999998,
+        "Energy_Dist": 0.684542273980405,
+        "zero_drift": 0.0
+      }
+    ]
+  },
+  "pilot_passed": true,
+  "op3_5fold": {
+    "arena": "OP3_144_Drugs",
+    "pilot_mode": false,
+    "n_folds": 5,
+    "b3_ridge": {
+      "dx_r_Top50": {
+        "mean": 0.5919,
+        "std": 0.0437
+      },
+      "PDS_WithinSubtype": {
+        "mean": 0.6283,
+        "std": 0.0393
+      },
+      "DEG_DirAcc": {
+        "mean": 0.8059,
+        "std": 0.0202
+      },
+      "zero_drift": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "ours_i4096": {
+      "dx_r_Top50": {
+        "mean": 0.6181,
+        "std": 0.0411
+      },
+      "PDS_WithinSubtype": {
+        "mean": 0.6645,
+        "std": 0.0482
+      },
+      "DEG_DirAcc": {
+        "mean": 0.8172,
+        "std": 0.0207
+      },
+      "zero_drift": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "paired_p_dx50": 0.000766,
+    "paired_p_pds": 0.021951,
+    "beats_b3_ridge": true,
+    "gate3_pass": true,
+    "sample_logs": [],
+    "per_fold_ours": [
+      {
+        "dx_r_Top50": 0.6138266049013966,
+        "dx_r_Top200": 0.5711258038307474,
+        "PDS_WithinSubtype": 0.6468253968253966,
+        "DEG_DirAcc": 0.8089743589743589,
+        "Energy_Dist": 0.6866563116489761,
+        "zero_drift": 0.0
+      },
+      {
+        "dx_r_Top50": 0.6514954643372425,
+        "dx_r_Top200": 0.614359783474999,
+        "PDS_WithinSubtype": 0.7169230769230771,
+        "DEG_DirAcc": 0.8457534246575342,
+        "Energy_Dist": 0.48591165252488633,
+        "zero_drift": 0.0
+      },
+      {
+        "dx_r_Top50": 0.5511943847756641,
+        "dx_r_Top200": 0.5161302369213235,
+        "PDS_WithinSubtype": 0.591168091168091,
+        "DEG_DirAcc": 0.7891891891891891,
+        "Energy_Dist": 0.6267213023681633,
+        "zero_drift": 0.0
+      },
+      {
+        "dx_r_Top50": 0.6226209606002643,
+        "dx_r_Top200": 0.5838296927475128,
+        "PDS_WithinSubtype": 0.6766381766381765,
+        "DEG_DirAcc": 0.8179746835443038,
+        "Energy_Dist": 0.5837084299494748,
+        "zero_drift": 0.0
+      },
+      {
+        "dx_r_Top50": 0.6515490712783844,
+        "dx_r_Top200": 0.6186726648027685,
+        "PDS_WithinSubtype": 0.6908831908831908,
+        "DEG_DirAcc": 0.8240540540540541,
+        "Energy_Dist": 0.5374900854569882,
+        "zero_drift": 0.0
+      }
+    ],
+    "per_fold_ridge": [
+      {
+        "dx_r_Top50": 0.5864697208090824,
+        "dx_r_Top200": 0.5395330326343816,
+        "PDS_WithinSubtype": 0.6031746031746031,
+        "DEG_DirAcc": 0.7976923076923078,
+        "Energy_Dist": 0.6467519141598235,
+        "zero_drift": 0.0
+      },
+      {
+        "dx_r_Top50": 0.6342155111799763,
+        "dx_r_Top200": 0.5899129582281135,
+        "PDS_WithinSubtype": 0.6876923076923076,
+        "DEG_DirAcc": 0.8328767123287671,
+        "Energy_Dist": 0.47931597678394944,
+        "zero_drift": 0.0
+      },
+      {
+        "dx_r_Top50": 0.5241734894290445,
+        "dx_r_Top200": 0.48266789722360826,
+        "PDS_WithinSubtype": 0.5854700854700855,
+        "DEG_DirAcc": 0.7783783783783784,
+        "Energy_Dist": 0.8215954944207562,
+        "zero_drift": 0.0
+      },
+      {
+        "dx_r_Top50": 0.5875758072691611,
+        "dx_r_Top200": 0.5432966085747732,
+        "PDS_WithinSubtype": 0.641025641025641,
+        "DEG_DirAcc": 0.8060759493670886,
+        "Energy_Dist": 0.861065035771003,
+        "zero_drift": 0.0
+      },
+      {
+        "dx_r_Top50": 0.6268694704154354,
+        "dx_r_Top200": 0.5866961520982719,
+        "PDS_WithinSubtype": 0.6239316239316239,
+        "DEG_DirAcc": 0.8145945945945946,
+        "Energy_Dist": 0.8118662464057271,
+        "zero_drift": 0.0
+      }
+    ]
+  },
+  "parse10m_5fold": {
+    "arena": "Parse10M_90_Cytokines",
+    "pilot_mode": false,
+    "n_folds": 5,
+    "b3_ridge": {
+      "dx_r_Top50": {
+        "mean": 0.6634,
+        "std": 0.0165
+      },
+      "PDS_WithinSubtype": {
+        "mean": 0.5,
+        "std": 0.0046
+      },
+      "DEG_DirAcc": {
+        "mean": 0.8567,
+        "std": 0.0121
+      },
+      "zero_drift": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "ours_i4096": {
+      "dx_r_Top50": {
+        "mean": 0.6663,
+        "std": 0.017
+      },
+      "PDS_WithinSubtype": {
+        "mean": 0.5,
+        "std": 0.0057
+      },
+      "DEG_DirAcc": {
+        "mean": 0.8564,
+        "std": 0.0127
+      },
+      "zero_drift": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "paired_p_dx50": 0.085734,
+    "paired_p_pds": 1.0,
+    "beats_b3_ridge": true,
+    "gate3_pass": false,
+    "sample_logs": [],
+    "per_fold_ours": [
+      {
+        "dx_r_Top50": 0.6383792026092651,
+        "dx_r_Top200": 0.6018594162958268,
+        "PDS_WithinSubtype": 0.49673202614379086,
+        "DEG_DirAcc": 0.8544444444444445,
+        "Energy_Dist": 2.674090994760572,
+        "zero_drift": 0.0
+      },
+      {
+        "dx_r_Top50": 0.6751473046052565,
+        "dx_r_Top200": 0.6136118805784682,
+        "PDS_WithinSubtype": 0.49673202614379075,
+        "DEG_DirAcc": 0.8622222222222222,
+        "Energy_Dist": 2.568302733501776,
+        "zero_drift": 0.0
+      },
+      {
+        "dx_r_Top50": 0.6754834184448664,
+        "dx_r_Top200": 0.6364642776953465,
+        "PDS_WithinSubtype": 0.49673202614379086,
+        "DEG_DirAcc": 0.8733333333333333,
+        "Energy_Dist": 2.4225601340882035,
+        "zero_drift": 0.0
+      },
+      {
+        "dx_r_Top50": 0.6803119237563764,
+        "dx_r_Top200": 0.626928274292361,
+        "PDS_WithinSubtype": 0.5098039215686275,
+        "DEG_DirAcc": 0.8533333333333333,
+        "Energy_Dist": 2.501337034341179,
+        "zero_drift": 0.0
+      },
+      {
+        "dx_r_Top50": 0.662162144701858,
+        "dx_r_Top200": 0.594134752237547,
+        "PDS_WithinSubtype": 0.5,
+        "DEG_DirAcc": 0.8388888888888889,
+        "Energy_Dist": 2.4844919342882923,
+        "zero_drift": 0.0
+      }
+    ],
+    "per_fold_ridge": [
+      {
+        "dx_r_Top50": 0.6361902991162492,
+        "dx_r_Top200": 0.6022054735688813,
+        "PDS_WithinSubtype": 0.49673202614379086,
+        "DEG_DirAcc": 0.8555555555555556,
+        "Energy_Dist": 2.5800862420580213,
+        "zero_drift": 0.0
+      },
+      {
+        "dx_r_Top50": 0.670911227770401,
+        "dx_r_Top200": 0.6098646646176688,
+        "PDS_WithinSubtype": 0.503267973856209,
+        "DEG_DirAcc": 0.8611111111111112,
+        "Energy_Dist": 2.5012342637508205,
+        "zero_drift": 0.0
+      },
+      {
+        "dx_r_Top50": 0.6681952685718772,
+        "dx_r_Top200": 0.6316511903855235,
+        "PDS_WithinSubtype": 0.4934640522875816,
+        "DEG_DirAcc": 0.8711111111111112,
+        "Energy_Dist": 2.3387651304667356,
+        "zero_drift": 0.0
+      },
+      {
+        "dx_r_Top50": 0.6795845941476744,
+        "dx_r_Top200": 0.6260258552273961,
+        "PDS_WithinSubtype": 0.5032679738562091,
+        "DEG_DirAcc": 0.8577777777777776,
+        "Energy_Dist": 2.450834166540335,
+        "zero_drift": 0.0
+      },
+      {
+        "dx_r_Top50": 0.6619347153876897,
+        "dx_r_Top200": 0.5938829369439468,
+        "PDS_WithinSubtype": 0.5032679738562092,
+        "DEG_DirAcc": 0.8377777777777777,
+        "Energy_Dist": 2.473287708116998,
+        "zero_drift": 0.0
+      }
+    ]
+  },
+  "gate3_status": "PROMOTED",
+  "runtime_bundle": {
+    "lora_domain_path": "adapters/treg/geneformer_v2/lora_domain.pt",
+    "lora_perturb_path": "adapters/treg/geneformer_v2/lora_perturb_fold0.pt",
+    "calibrator_path": "calibrators/treg/geneformer_v2/calibrator_fold0.pt",
+    "bundle_size_mb": 16.645,
+    "lora_domain_md5": "6f26802a80b764620c6f4bd956153f62",
+    "lora_perturb_md5": "b0f1713c9bbd70ab84c5627deeac42f6",
+    "calibrator_md5": "779182a7cdde0b082bb602ecdf008ef4",
+    "grn_csv": "results/grn_treg_geneformer_v2_i4096.csv"
+  },
+  "elapsed_min": 9.54
+}

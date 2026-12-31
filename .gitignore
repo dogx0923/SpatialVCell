@@ -1,0 +1,22 @@
+# Python bytecode & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Large model checkpoints & raw spatial datasets (fetched via scripts/04_download_checkpoints.py)
+checkpoints/
+raw_data/
+*.pt
+*.pth
+*.safetensors
+*.h5ad
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

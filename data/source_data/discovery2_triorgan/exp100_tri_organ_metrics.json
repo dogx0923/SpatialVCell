@@ -1,0 +1,3341 @@
+{
+  "experiment": "Exp 100.1 (Phase III Hotfix) \u2014 Tri-Organ Human Vascular Beds (Renal / Cardiac / Retinal) & Unified Virtual Vascular Platform",
+  "disease_scope": "100% Human Non-Cancer, Zero-AKI Cohorts: Renal DKD/CKD/Healthy (CosMx + KPMP, AKI excluded), Cardiac MI/Control (Kuppe Nature 2022 10 Visium slides + snRNA + HeartAtlas), Retinal Healthy/PDR (Purified non-choroidal Human Retina/Ocular BRB + GSE165784 PDR patients). ZERO cancer samples, ZERO AKI samples.",
+  "counterfactual_and_spatial_framing": "In-silico counterfactual prioritization on transcriptome/stoichiometry spatial flux proxies. Renal (CosMx) and Cardiac (Visium) use native tissue spatial coordinates; Retinal BRB instantiates real human healthy & GSE165784 PDR patient single cells onto a 1,600x1,600 um anatomical inner-retinal perifoveal microvascular topology (FAZ diameter 480 um / radius 240 um, 6 radial arcades, 4 capillary rings; zero artificial trigonometric quadrant bias; explicitly badged REAL_HUMAN_DR_SCRNA_ANATOMICAL_BRB_TOPOLOGY).",
+  "md5_precheck": "15/15 PASS",
+  "md5_postcheck": "15/15 PASS",
+  "h800_disk_net_delta_gb": 0.0041,
+  "elapsed_total_s": 987.68,
+  "model_provenance": {
+    "promoted_standalone_8": [
+      "arterial_ec",
+      "b_cell",
+      "cd14_mono",
+      "cd4_t",
+      "cd8_t",
+      "nk_cell",
+      "treg",
+      "venous_ec"
+    ],
+    "fallback_lineage_adapter_4": [
+      "capillary_ec",
+      "macrophage",
+      "pericyte",
+      "vsmc"
+    ],
+    "parenchymal_empirical_responder": {
+      "badge": "PARENCHYMAL_EMPIRICAL_RESPONDER",
+      "organ_specific_lineages": [
+        "parenchyma_pt / parenchyma_ipt / parenchyma_podocyte / parenchyma_tubule_other (Renal ONLY)",
+        "parenchyma_cardiomyocyte (Cardiac ONLY)",
+        "parenchyma_retinal_glia (Retinal ONLY)",
+        "parenchyma_fibro (Interstitial / Fibrovascular Fibroblast)"
+      ],
+      "fit_audit": {
+        "kidney": {
+          "model_badge": "PARENCHYMAL_EMPIRICAL_RESPONDER",
+          "n_train_dkd_donors": 14,
+          "n_train_ctrl_donors": 8,
+          "excluded_test_donors": [
+            "21-015",
+            "HK2844",
+            "HK3039",
+            "IU-13437"
+          ],
+          "hg_vec_l2": 7.6786,
+          "para_vec_l2": 5.466
+        },
+        "cardiac_cardiomyocyte": {
+          "model_badge": "PARENCHYMAL_EMPIRICAL_RESPONDER",
+          "lineage_label": "parenchyma_cardiomyocyte",
+          "n_train_mi_donors": 10,
+          "n_train_normal_donors": 2,
+          "excluded_visium_donors": [
+            "P10",
+            "P11",
+            "P17",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P8"
+          ],
+          "hg_vec_l2": 3.7589
+        },
+        "retinal_glia": {
+          "model_badge": "PARENCHYMAL_EMPIRICAL_RESPONDER",
+          "lineage_label": "parenchyma_retinal_glia",
+          "n_train_ocular_donors": 12,
+          "excluded_test_donors": [
+            "Hu0355",
+            "donor_2",
+            "donor_3"
+          ],
+          "hg_vec_l2": 3.739
+        }
+      }
+    }
+  },
+  "static_ast_audit": {
+    "files_checked": [
+      "__init__.py",
+      "glycemic_calibrator.py",
+      "insitu_simulator.py",
+      "niche_multistressor_calibrator.py",
+      "parenchymal_responder.py",
+      "pathology_fields.py",
+      "platform_api.py",
+      "product_decoder.py",
+      "tipping_scanner.py"
+    ],
+    "n_handcrafted_gene_constants": 0,
+    "violations": [],
+    "pass": true
+  },
+  "gate100_1_bed_identity_audit": {
+    "zero_cancer_samples": true,
+    "zero_aki_samples": true,
+    "n_aki_rows": 0,
+    "healthy_donor_id_is_unique": true,
+    "all_table_donor_id_is_unique": true,
+    "n_cross_dataset_duplicates_removed": 12,
+    "no_harmony_bed_collapse": true,
+    "total_healthy_baseline_unique_donors": 118,
+    "healthy_unique_donors_by_organ": {
+      "renal": 18,
+      "cardiac": 18,
+      "retinal": 82
+    },
+    "total_diseased_comparator_unique_donors": 57,
+    "diseased_unique_donors_by_cohort": {
+      "renal_CKD": 36,
+      "cardiac_MI": 16,
+      "retinal_PDR": 5
+    },
+    "total_all_table_unique_donors": 175,
+    "plvap_healthy_order_ret_lt_car_lt_ren": true,
+    "rtj_healthy_order_ret_gt_car_gt_ren": true,
+    "organ_baseline_profiles": {
+      "renal": {
+        "n_healthy_donors": 18,
+        "subset_definition": "disease == 'normal' (unique deduplicated human donors)",
+        "markers": {
+          "PLVAP": 1.3185,
+          "EMCN": 2.7236,
+          "KDR": 1.2045,
+          "CD36": 0.2839,
+          "FABP4": 0.4564,
+          "CA4": 0.7474,
+          "CLDN5": 0.5007,
+          "OCLN": 0.0285,
+          "TJP1": 0.8062,
+          "MFSD2A": 0.0,
+          "PECAM1": 1.6843,
+          "VWF": 0.5748
+        },
+        "tj_sum": 1.3354,
+        "tj_inpanel_CLDN5_TJP1_sum": 1.3069,
+        "plvap_mean": 1.3185,
+        "R_TJ_Fen": 0.8833
+      },
+      "cardiac": {
+        "n_healthy_donors": 18,
+        "subset_definition": "disease == 'normal' (unique deduplicated human donors)",
+        "markers": {
+          "PLVAP": 0.0905,
+          "EMCN": 0.9521,
+          "KDR": 0.1897,
+          "CD36": 1.0498,
+          "FABP4": 0.606,
+          "CA4": 0.231,
+          "CLDN5": 0.3956,
+          "OCLN": 0.0244,
+          "TJP1": 0.4848,
+          "MFSD2A": 0.0003,
+          "PECAM1": 0.7668,
+          "VWF": 1.4346
+        },
+        "tj_sum": 0.9052,
+        "tj_inpanel_CLDN5_TJP1_sum": 0.8805,
+        "plvap_mean": 0.0905,
+        "R_TJ_Fen": 2.8057
+      },
+      "retinal": {
+        "n_healthy_donors": 82,
+        "subset_definition": "disease == 'normal' (unique deduplicated human donors)",
+        "markers": {
+          "PLVAP": 0.0222,
+          "EMCN": 1.2695,
+          "KDR": 0.3735,
+          "CD36": 0.0177,
+          "FABP4": 0.0097,
+          "CA4": 0.0226,
+          "CLDN5": 1.6254,
+          "OCLN": 0.3206,
+          "TJP1": 2.1423,
+          "MFSD2A": 0.4427,
+          "PECAM1": 1.9517,
+          "VWF": 2.6564
+        },
+        "tj_sum": 4.5309,
+        "tj_inpanel_CLDN5_TJP1_sum": 3.7677,
+        "plvap_mean": 0.0222,
+        "R_TJ_Fen": 16.8323
+      },
+      "retinal_PDR_patients": {
+        "n_diseased_donors": 5,
+        "markers": {
+          "PLVAP": 0.3664,
+          "EMCN": 0.4669,
+          "KDR": 0.3346,
+          "CD36": 0.111,
+          "FABP4": 0.0182,
+          "CA4": 0.0,
+          "CLDN5": 1.1269,
+          "OCLN": 0.0201,
+          "TJP1": 0.4316,
+          "MFSD2A": 0.4157,
+          "PECAM1": 1.7981,
+          "VWF": 1.0905
+        },
+        "tj_sum": 1.9943,
+        "plvap_mean": 0.3664,
+        "R_TJ_Fen": 3.3167,
+        "mean_pericyte_to_ec_ratio": 0.5693
+      }
+    },
+    "diseased_comparator_profiles": {
+      "renal_CKD_donors": {
+        "n_diseased_donors": 36,
+        "markers": {
+          "PLVAP": 1.7387,
+          "EMCN": 2.5797,
+          "KDR": 1.4043,
+          "CD36": 0.1202,
+          "FABP4": 0.0433,
+          "CA4": 0.2862,
+          "CLDN5": 0.3878,
+          "OCLN": 0.0441,
+          "TJP1": 0.798,
+          "MFSD2A": 0.0,
+          "PECAM1": 1.7815,
+          "VWF": 0.7131
+        },
+        "tj_sum": 1.2299,
+        "plvap_mean": 1.7387,
+        "R_TJ_Fen": 0.6436
+      },
+      "cardiac_MI_donors": {
+        "n_diseased_donors": 16,
+        "markers": {
+          "PLVAP": 0.2303,
+          "EMCN": 1.3146,
+          "KDR": 0.3129,
+          "CD36": 1.6919,
+          "FABP4": 0.267,
+          "CA4": 0.217,
+          "CLDN5": 0.2275,
+          "OCLN": 0.0302,
+          "TJP1": 0.9119,
+          "MFSD2A": 0.0036,
+          "PECAM1": 1.6548,
+          "VWF": 2.281
+        },
+        "tj_sum": 1.1731,
+        "plvap_mean": 0.2303,
+        "R_TJ_Fen": 2.5466
+      },
+      "retinal_PDR_patients": {
+        "n_diseased_donors": 5,
+        "markers": {
+          "PLVAP": 0.3664,
+          "EMCN": 0.4669,
+          "KDR": 0.3346,
+          "CD36": 0.111,
+          "FABP4": 0.0182,
+          "CA4": 0.0,
+          "CLDN5": 1.1269,
+          "OCLN": 0.0201,
+          "TJP1": 0.4316,
+          "MFSD2A": 0.4157,
+          "PECAM1": 1.7981,
+          "VWF": 1.0905
+        },
+        "tj_sum": 1.9943,
+        "plvap_mean": 0.3664,
+        "R_TJ_Fen": 3.3167,
+        "mean_pericyte_to_ec_ratio": 0.5693
+      }
+    },
+    "hypothesis_tests": {
+      "renal_fenestrated_vs_others": {
+        "n_target_healthy_donors": 18,
+        "n_other_healthy_donors": 100,
+        "target_mean": 1.7489,
+        "other_mean": 0.5291,
+        "fold_enrichment": 3.306,
+        "mwu_p": 1.666711850379801e-11,
+        "perm_p_10000": 9.999000099990002e-05,
+        "pass_p_lt_0p01": true
+      },
+      "cardiac_fao_vs_others": {
+        "n_target_healthy_donors": 18,
+        "n_other_healthy_donors": 100,
+        "target_mean": 0.6289,
+        "other_mean": 0.1029,
+        "fold_enrichment": 6.111,
+        "mwu_p": 2.4666610437753724e-10,
+        "perm_p_10000": 9.999000099990002e-05,
+        "pass_p_lt_0p01": true
+      },
+      "retinal_brb_tj_vs_others": {
+        "n_target_healthy_donors": 82,
+        "n_other_healthy_donors": 36,
+        "target_mean": 1.1327,
+        "other_mean": 0.2801,
+        "fold_enrichment": 4.044,
+        "mwu_p": 7.54854657559899e-18,
+        "perm_p_10000": 9.999000099990002e-05,
+        "pass_p_lt_0p01": true
+      },
+      "retinal_specific_OCLN_MFSD2A_vs_others": {
+        "retinal_mean": 0.7632,
+        "other_mean": 0.0266,
+        "fold_enrichment": 28.69,
+        "mwu_p": 7.544410169207832e-18,
+        "perm_p_10000": 9.999000099990002e-05
+      },
+      "plvap_retinal_lt_cardiac": {
+        "retinal_mean": 0.0222,
+        "cardiac_mean": 0.0905,
+        "mwu_p": 5.490661946470969e-08,
+        "perm_p_10000": 9.999000099990002e-05
+      },
+      "plvap_cardiac_lt_renal": {
+        "cardiac_mean": 0.0905,
+        "renal_mean": 1.3185,
+        "mwu_p": 3.2278370106587223e-07,
+        "perm_p_10000": 9.999000099990002e-05
+      }
+    },
+    "gate100_1_pass": true,
+    "gate100_1a_pass": true
+  },
+  "organ_bed_summaries": {
+    "renal": {
+      "total_constructs": 2,
+      "healthy_summary": {
+        "n_constructs": 1,
+        "mean_R_TJ_Fen": 0.883,
+        "mean_sample_measured_R_TJ_Fen": 1.864,
+        "mean_peri_to_ec": 0.4138,
+        "mean_tile_Gstar_HG_mM": 8.808,
+        "mean_tile_Gstar_HGHyp_mM": 7.645,
+        "mean_tile_Gstar_4Axis_mM": 6.812,
+        "mean_hypoxic_delta_tile_Gstar_mM": -1.163,
+        "mean_leakage_4Axis": 0.4674,
+        "mean_ec_leakage_4Axis": 7.5858,
+        "mean_ec_p90_leakage_4Axis": 10.0781,
+        "mean_perivasc_leakage_4Axis": 3.0479,
+        "mean_recruitment_4Axis": 3.8666,
+        "mean_fibrosis_4Axis": 0.5932,
+        "shared_core_HG_Hypoxia": {
+          "ec_dS_CCL2": 2.708,
+          "ec_dS_VCAM1": 0.016,
+          "ec_dS_ICAM1": 1.1157,
+          "ec_dS_VEGFA": 2.3575,
+          "ec_dS_CXCL10": 0.0061,
+          "ec_dF_NO": -0.3135,
+          "ec_dF_ROS_AGE": 0.0408,
+          "ec_dx_TJ_mean": 0.0307,
+          "ec_paracrine_l2": 1.154,
+          "macrophage_paracrine_l2": 0.5721
+        },
+        "shared_core_4Axis": {
+          "ec_dS_CCL2": 51.927,
+          "ec_dS_VCAM1": 5.5647,
+          "ec_dS_ICAM1": 26.2656,
+          "ec_dS_VEGFA": 7.9951,
+          "ec_dS_CXCL10": 9.8637,
+          "ec_dF_NO": -0.4929,
+          "ec_dF_ROS_AGE": 0.0814,
+          "ec_dx_TJ_mean": 0.0193,
+          "ec_paracrine_l2": 2.091,
+          "macrophage_paracrine_l2": 1.0665
+        },
+        "rescue_means": {
+          "baricitinib_1uM": {
+            "delta_Gstar_whole_mM": 0.743,
+            "delta_Gstar_tile_mM": 2.363,
+            "pct_suppression_leakage": -0.44,
+            "pct_suppression_ec_leakage": 2.18,
+            "pct_suppression_recruitment": 14.61,
+            "pct_suppression_fibrosis": 25.44
+          },
+          "anti_vegfa": {
+            "delta_Gstar_whole_mM": 0.466,
+            "delta_Gstar_tile_mM": 1.782,
+            "pct_suppression_leakage": 78.37,
+            "pct_suppression_ec_leakage": 65.05,
+            "pct_suppression_recruitment": 1.97,
+            "pct_suppression_fibrosis": 5.21
+          },
+          "anti_ccl2": {
+            "delta_Gstar_whole_mM": 0.262,
+            "delta_Gstar_tile_mM": 0.972,
+            "pct_suppression_leakage": 0.05,
+            "pct_suppression_ec_leakage": 0.21,
+            "pct_suppression_recruitment": 24.93,
+            "pct_suppression_fibrosis": 1.8
+          },
+          "anti_tnfa": {
+            "delta_Gstar_whole_mM": 0.178,
+            "delta_Gstar_tile_mM": 0.616,
+            "pct_suppression_leakage": 51.11,
+            "pct_suppression_ec_leakage": 46.19,
+            "pct_suppression_recruitment": 62.04,
+            "pct_suppression_fibrosis": -9.08
+          }
+        }
+      },
+      "diseased_summary": {
+        "n_constructs": 1,
+        "mean_R_TJ_Fen": 0.883,
+        "mean_sample_measured_R_TJ_Fen": 1.566,
+        "mean_peri_to_ec": 0.3829,
+        "mean_tile_Gstar_HG_mM": 6.941,
+        "mean_tile_Gstar_HGHyp_mM": 6.356,
+        "mean_tile_Gstar_4Axis_mM": 5.945,
+        "mean_hypoxic_delta_tile_Gstar_mM": -0.585,
+        "mean_leakage_4Axis": 0.9188,
+        "mean_ec_leakage_4Axis": 9.1629,
+        "mean_ec_p90_leakage_4Axis": 11.2163,
+        "mean_perivasc_leakage_4Axis": 2.7213,
+        "mean_recruitment_4Axis": 6.9969,
+        "mean_fibrosis_4Axis": 1.2768,
+        "shared_core_HG_Hypoxia": {
+          "ec_dS_CCL2": 4.0896,
+          "ec_dS_VCAM1": 0.0205,
+          "ec_dS_ICAM1": 1.5826,
+          "ec_dS_VEGFA": 0.9421,
+          "ec_dS_CXCL10": 0.0082,
+          "ec_dF_NO": -0.3221,
+          "ec_dF_ROS_AGE": 0.041,
+          "ec_dx_TJ_mean": 0.0322,
+          "ec_paracrine_l2": 1.2134,
+          "macrophage_paracrine_l2": 0.5894
+        },
+        "shared_core_4Axis": {
+          "ec_dS_CCL2": 77.8803,
+          "ec_dS_VCAM1": 7.5787,
+          "ec_dS_ICAM1": 36.0845,
+          "ec_dS_VEGFA": 3.1444,
+          "ec_dS_CXCL10": 13.177,
+          "ec_dF_NO": -0.5106,
+          "ec_dF_ROS_AGE": 0.0796,
+          "ec_dx_TJ_mean": 0.0224,
+          "ec_paracrine_l2": 2.254,
+          "macrophage_paracrine_l2": 1.1157
+        },
+        "rescue_means": {
+          "baricitinib_1uM": {
+            "delta_Gstar_whole_mM": 0.111,
+            "delta_Gstar_tile_mM": 1.145,
+            "pct_suppression_leakage": -0.38,
+            "pct_suppression_ec_leakage": 1.84,
+            "pct_suppression_recruitment": 14.39,
+            "pct_suppression_fibrosis": 24.31
+          },
+          "anti_vegfa": {
+            "delta_Gstar_whole_mM": 0.061,
+            "delta_Gstar_tile_mM": 0.499,
+            "pct_suppression_leakage": 78.08,
+            "pct_suppression_ec_leakage": 65.91,
+            "pct_suppression_recruitment": 0.94,
+            "pct_suppression_fibrosis": 2.31
+          },
+          "anti_ccl2": {
+            "delta_Gstar_whole_mM": 0.048,
+            "delta_Gstar_tile_mM": 0.389,
+            "pct_suppression_leakage": 0.07,
+            "pct_suppression_ec_leakage": 0.18,
+            "pct_suppression_recruitment": 25.25,
+            "pct_suppression_fibrosis": 1.88
+          },
+          "anti_tnfa": {
+            "delta_Gstar_whole_mM": 0.051,
+            "delta_Gstar_tile_mM": 0.29,
+            "pct_suppression_leakage": 50.58,
+            "pct_suppression_ec_leakage": 46.1,
+            "pct_suppression_recruitment": 61.63,
+            "pct_suppression_fibrosis": -14.97
+          }
+        }
+      }
+    },
+    "cardiac": {
+      "total_constructs": 10,
+      "healthy_summary": {
+        "n_constructs": 2,
+        "mean_R_TJ_Fen": 2.805,
+        "mean_sample_measured_R_TJ_Fen": 3.246,
+        "mean_peri_to_ec": 0.0835,
+        "mean_tile_Gstar_HG_mM": 6.342,
+        "mean_tile_Gstar_HGHyp_mM": 6.021,
+        "mean_tile_Gstar_4Axis_mM": 5.761,
+        "mean_hypoxic_delta_tile_Gstar_mM": -0.321,
+        "mean_leakage_4Axis": 1.7539,
+        "mean_ec_leakage_4Axis": 15.4545,
+        "mean_ec_p90_leakage_4Axis": 18.0192,
+        "mean_perivasc_leakage_4Axis": 15.4545,
+        "mean_recruitment_4Axis": 2.1204,
+        "mean_fibrosis_4Axis": 0.3105,
+        "shared_core_HG_Hypoxia": {
+          "ec_dS_CCL2": 4.04,
+          "ec_dS_VCAM1": 0.0182,
+          "ec_dS_ICAM1": 0.6041,
+          "ec_dS_VEGFA": 0.4339,
+          "ec_dS_CXCL10": 0.004,
+          "ec_dF_NO": -0.3873,
+          "ec_dF_ROS_AGE": 0.016,
+          "ec_dx_TJ_mean": 0.0416,
+          "ec_paracrine_l2": 1.3133,
+          "macrophage_paracrine_l2": 0.5557
+        },
+        "shared_core_4Axis": {
+          "ec_dS_CCL2": 74.4646,
+          "ec_dS_VCAM1": 2.7713,
+          "ec_dS_ICAM1": 12.7352,
+          "ec_dS_VEGFA": 1.2412,
+          "ec_dS_CXCL10": 6.5557,
+          "ec_dF_NO": -0.6061,
+          "ec_dF_ROS_AGE": 0.0847,
+          "ec_dx_TJ_mean": 0.0578,
+          "ec_paracrine_l2": 2.3049,
+          "macrophage_paracrine_l2": 0.9913
+        },
+        "rescue_means": {
+          "baricitinib_1uM": {
+            "delta_Gstar_whole_mM": 0.712,
+            "delta_Gstar_tile_mM": 0.964,
+            "pct_suppression_leakage": 1.28,
+            "pct_suppression_ec_leakage": 1.46,
+            "pct_suppression_recruitment": 18.91,
+            "pct_suppression_fibrosis": 31.875
+          },
+          "anti_vegfa": {
+            "delta_Gstar_whole_mM": 0.072,
+            "delta_Gstar_tile_mM": 0.096,
+            "pct_suppression_leakage": 69.56,
+            "pct_suppression_ec_leakage": 68.21,
+            "pct_suppression_recruitment": 0.515,
+            "pct_suppression_fibrosis": 1.185
+          },
+          "anti_ccl2": {
+            "delta_Gstar_whole_mM": 0.499,
+            "delta_Gstar_tile_mM": 0.614,
+            "pct_suppression_leakage": 0.265,
+            "pct_suppression_ec_leakage": 0.285,
+            "pct_suppression_recruitment": 29.84,
+            "pct_suppression_fibrosis": 1.875
+          },
+          "anti_tnfa": {
+            "delta_Gstar_whole_mM": 0.091,
+            "delta_Gstar_tile_mM": 0.115,
+            "pct_suppression_leakage": 43.195,
+            "pct_suppression_ec_leakage": 43.065,
+            "pct_suppression_recruitment": 56.61,
+            "pct_suppression_fibrosis": 5.135
+          }
+        }
+      },
+      "diseased_summary": {
+        "n_constructs": 8,
+        "mean_R_TJ_Fen": 2.805,
+        "mean_sample_measured_R_TJ_Fen": 2.548,
+        "mean_peri_to_ec": 0.1277,
+        "mean_tile_Gstar_HG_mM": 5.63,
+        "mean_tile_Gstar_HGHyp_mM": 5.563,
+        "mean_tile_Gstar_4Axis_mM": 5.543,
+        "mean_hypoxic_delta_tile_Gstar_mM": -0.067,
+        "mean_leakage_4Axis": 2.0857,
+        "mean_ec_leakage_4Axis": 18.7495,
+        "mean_ec_p90_leakage_4Axis": 21.6259,
+        "mean_perivasc_leakage_4Axis": 18.7495,
+        "mean_recruitment_4Axis": 2.155,
+        "mean_fibrosis_4Axis": 0.6571,
+        "shared_core_HG_Hypoxia": {
+          "ec_dS_CCL2": 6.3038,
+          "ec_dS_VCAM1": 0.0234,
+          "ec_dS_ICAM1": 0.6781,
+          "ec_dS_VEGFA": 0.4995,
+          "ec_dS_CXCL10": 0.0023,
+          "ec_dF_NO": -0.4354,
+          "ec_dF_ROS_AGE": 0.0281,
+          "ec_dx_TJ_mean": 0.0438,
+          "ec_paracrine_l2": 1.6804,
+          "macrophage_paracrine_l2": 0.6988
+        },
+        "shared_core_4Axis": {
+          "ec_dS_CCL2": 90.4414,
+          "ec_dS_VCAM1": 2.6804,
+          "ec_dS_ICAM1": 12.1064,
+          "ec_dS_VEGFA": 1.3498,
+          "ec_dS_CXCL10": 6.2714,
+          "ec_dF_NO": -0.6231,
+          "ec_dF_ROS_AGE": 0.0858,
+          "ec_dx_TJ_mean": 0.0563,
+          "ec_paracrine_l2": 2.3242,
+          "macrophage_paracrine_l2": 0.9161
+        },
+        "rescue_means": {
+          "baricitinib_1uM": {
+            "delta_Gstar_whole_mM": 0.037,
+            "delta_Gstar_tile_mM": 0.052,
+            "pct_suppression_leakage": 1.349,
+            "pct_suppression_ec_leakage": 1.399,
+            "pct_suppression_recruitment": 15.275,
+            "pct_suppression_fibrosis": 23.736
+          },
+          "anti_vegfa": {
+            "delta_Gstar_whole_mM": 0.006,
+            "delta_Gstar_tile_mM": 0.009,
+            "pct_suppression_leakage": 68.759,
+            "pct_suppression_ec_leakage": 67.572,
+            "pct_suppression_recruitment": 0.445,
+            "pct_suppression_fibrosis": 0.856
+          },
+          "anti_ccl2": {
+            "delta_Gstar_whole_mM": 0.023,
+            "delta_Gstar_tile_mM": 0.031,
+            "pct_suppression_leakage": 0.182,
+            "pct_suppression_ec_leakage": 0.198,
+            "pct_suppression_recruitment": 28.345,
+            "pct_suppression_fibrosis": 1.014
+          },
+          "anti_tnfa": {
+            "delta_Gstar_whole_mM": 0.005,
+            "delta_Gstar_tile_mM": 0.007,
+            "pct_suppression_leakage": 40.55,
+            "pct_suppression_ec_leakage": 40.66,
+            "pct_suppression_recruitment": 53.653,
+            "pct_suppression_fibrosis": -2.237
+          }
+        }
+      }
+    },
+    "retinal": {
+      "total_constructs": 8,
+      "healthy_summary": {
+        "n_constructs": 3,
+        "mean_R_TJ_Fen": 16.829,
+        "mean_sample_measured_R_TJ_Fen": 16.068,
+        "mean_peri_to_ec": 0.9105,
+        "mean_tile_Gstar_HG_mM": 10.92,
+        "mean_tile_Gstar_HGHyp_mM": 10.634,
+        "mean_tile_Gstar_4Axis_mM": 10.384,
+        "mean_hypoxic_delta_tile_Gstar_mM": -0.285,
+        "mean_leakage_4Axis": 0.8556,
+        "mean_ec_leakage_4Axis": 19.677,
+        "mean_ec_p90_leakage_4Axis": 24.5792,
+        "mean_perivasc_leakage_4Axis": 8.9161,
+        "mean_recruitment_4Axis": 1.0945,
+        "mean_fibrosis_4Axis": 0.1421,
+        "shared_core_HG_Hypoxia": {
+          "ec_dS_CCL2": 1.1407,
+          "ec_dS_VCAM1": 0.0076,
+          "ec_dS_ICAM1": 0.4545,
+          "ec_dS_VEGFA": 0.2643,
+          "ec_dS_CXCL10": 0.0073,
+          "ec_dF_NO": -0.2948,
+          "ec_dF_ROS_AGE": 0.018,
+          "ec_dx_TJ_mean": 0.0284,
+          "ec_paracrine_l2": 0.8503,
+          "macrophage_paracrine_l2": 0.2164
+        },
+        "shared_core_4Axis": {
+          "ec_dS_CCL2": 20.8179,
+          "ec_dS_VCAM1": 3.4823,
+          "ec_dS_ICAM1": 12.2431,
+          "ec_dS_VEGFA": 0.9095,
+          "ec_dS_CXCL10": 15.6692,
+          "ec_dF_NO": -0.4617,
+          "ec_dF_ROS_AGE": 0.0967,
+          "ec_dx_TJ_mean": 0.0265,
+          "ec_paracrine_l2": 1.459,
+          "macrophage_paracrine_l2": 0.4854
+        },
+        "rescue_means": {
+          "baricitinib_1uM": {
+            "delta_Gstar_whole_mM": 0.549,
+            "delta_Gstar_tile_mM": 0.917,
+            "pct_suppression_leakage": -0.223,
+            "pct_suppression_ec_leakage": 2.673,
+            "pct_suppression_recruitment": 16.543,
+            "pct_suppression_fibrosis": 53.187
+          },
+          "anti_vegfa": {
+            "delta_Gstar_whole_mM": 0.125,
+            "delta_Gstar_tile_mM": 0.263,
+            "pct_suppression_leakage": 85.38,
+            "pct_suppression_ec_leakage": 69.633,
+            "pct_suppression_recruitment": 3.257,
+            "pct_suppression_fibrosis": 3.453
+          },
+          "anti_ccl2": {
+            "delta_Gstar_whole_mM": 0.195,
+            "delta_Gstar_tile_mM": 0.306,
+            "pct_suppression_leakage": 1.257,
+            "pct_suppression_ec_leakage": 0.93,
+            "pct_suppression_recruitment": 37.847,
+            "pct_suppression_fibrosis": 2.54
+          },
+          "anti_tnfa": {
+            "delta_Gstar_whole_mM": 0.111,
+            "delta_Gstar_tile_mM": 0.181,
+            "pct_suppression_leakage": 51.83,
+            "pct_suppression_ec_leakage": 46.45,
+            "pct_suppression_recruitment": 64.173,
+            "pct_suppression_fibrosis": -4.4
+          }
+        }
+      },
+      "diseased_summary": {
+        "n_constructs": 5,
+        "mean_R_TJ_Fen": 16.829,
+        "mean_sample_measured_R_TJ_Fen": 4.452,
+        "mean_peri_to_ec": 0.5693,
+        "mean_tile_Gstar_HG_mM": 6.979,
+        "mean_tile_Gstar_HGHyp_mM": 6.773,
+        "mean_tile_Gstar_4Axis_mM": 6.63,
+        "mean_hypoxic_delta_tile_Gstar_mM": -0.207,
+        "mean_leakage_4Axis": 1.8858,
+        "mean_ec_leakage_4Axis": 27.8691,
+        "mean_ec_p90_leakage_4Axis": 33.2031,
+        "mean_perivasc_leakage_4Axis": 12.7366,
+        "mean_recruitment_4Axis": 1.6906,
+        "mean_fibrosis_4Axis": 0.6448,
+        "shared_core_HG_Hypoxia": {
+          "ec_dS_CCL2": 5.0444,
+          "ec_dS_VCAM1": 0.0157,
+          "ec_dS_ICAM1": 0.8302,
+          "ec_dS_VEGFA": 0.2726,
+          "ec_dS_CXCL10": 0.0064,
+          "ec_dF_NO": -0.3577,
+          "ec_dF_ROS_AGE": 0.0383,
+          "ec_dx_TJ_mean": 0.0357,
+          "ec_paracrine_l2": 1.2169,
+          "macrophage_paracrine_l2": 0.4529
+        },
+        "shared_core_4Axis": {
+          "ec_dS_CCL2": 81.4044,
+          "ec_dS_VCAM1": 4.2884,
+          "ec_dS_ICAM1": 16.2013,
+          "ec_dS_VEGFA": 0.8149,
+          "ec_dS_CXCL10": 12.4268,
+          "ec_dF_NO": -0.517,
+          "ec_dF_ROS_AGE": 0.0979,
+          "ec_dx_TJ_mean": 0.0477,
+          "ec_paracrine_l2": 1.6135,
+          "macrophage_paracrine_l2": 0.6243
+        },
+        "rescue_means": {
+          "baricitinib_1uM": {
+            "delta_Gstar_whole_mM": 0.077,
+            "delta_Gstar_tile_mM": 0.311,
+            "pct_suppression_leakage": 5.052,
+            "pct_suppression_ec_leakage": 4.248,
+            "pct_suppression_recruitment": 14.16,
+            "pct_suppression_fibrosis": 28.382
+          },
+          "anti_vegfa": {
+            "delta_Gstar_whole_mM": 0.044,
+            "delta_Gstar_tile_mM": 0.307,
+            "pct_suppression_leakage": 66.736,
+            "pct_suppression_ec_leakage": 63.354,
+            "pct_suppression_recruitment": 0.608,
+            "pct_suppression_fibrosis": 1.002
+          },
+          "anti_ccl2": {
+            "delta_Gstar_whole_mM": 0.029,
+            "delta_Gstar_tile_mM": 0.094,
+            "pct_suppression_leakage": 0.39,
+            "pct_suppression_ec_leakage": 0.424,
+            "pct_suppression_recruitment": 24.218,
+            "pct_suppression_fibrosis": 0.86
+          },
+          "anti_tnfa": {
+            "delta_Gstar_whole_mM": 0.011,
+            "delta_Gstar_tile_mM": 0.059,
+            "pct_suppression_leakage": 33.282,
+            "pct_suppression_ec_leakage": 37.124,
+            "pct_suppression_recruitment": 37.438,
+            "pct_suppression_fibrosis": 1.51
+          }
+        }
+      }
+    }
+  },
+  "cohort_construct_results": [
+    {
+      "organ_bed": "renal",
+      "sample_id": "Renal_HK3039",
+      "donor_id": "HK3039",
+      "disease_state": "Healthy_Control",
+      "spatial_provenance": "REAL_SPATIAL_COSMX_SINGLE_CELL",
+      "n_total": 50000,
+      "n_routed": 10000,
+      "n_parenchyma": 40000,
+      "barrier_stoichiometry": {
+        "n_ec": 2900,
+        "n_mural_pericyte": 1200,
+        "mural_profiled": true,
+        "pericyte_to_ec_ratio": 0.4138,
+        "tj_baseline_sum": 1.3354,
+        "plvap_baseline_mean": 1.3185,
+        "tj_to_fenestration_ratio": 0.8833,
+        "sample_measured_tj_sum": 3.0617,
+        "sample_measured_plvap_mean": 1.4194,
+        "sample_measured_R_TJ_Fen": 1.864,
+        "ref_tj_inpanel_sum": 1.3069,
+        "sample_tj_reserve_depletion": 0.0,
+        "sample_plvap_excess": 0.1009,
+        "tj_dependency_leak_gain": 1.4115,
+        "pericyte_deficit_leak_gain": 1.1686
+      },
+      "metabolic_o2_demand_gain": 1.0446,
+      "zero_drift_5p5_max": 0.0,
+      "Gstar_HG_only_mM": 6.47,
+      "Gstar_HG_Hypoxia_mM": 5.962,
+      "Gstar_4Axis_mM": 5.663,
+      "tile_Gstar_HG_only_mM": 8.8082,
+      "tile_Gstar_HG_Hypoxia_mM": 7.645,
+      "tile_Gstar_4Axis_mM": 6.8116,
+      "hypoxic_delta_tile_Gstar_mM": -1.1632,
+      "shared_core_HG_Hypoxia": {
+        "ec_dS_CCL2": 2.70801,
+        "ec_dS_VCAM1": 0.01596,
+        "ec_dS_ICAM1": 1.11566,
+        "ec_dS_VEGFA": 2.35748,
+        "ec_dS_CXCL10": 0.00611,
+        "ec_dF_NO": -0.31348,
+        "ec_dF_ROS_AGE": 0.04075,
+        "ec_dx_TJ_mean": 0.03069,
+        "ec_paracrine_l2": 1.15399,
+        "macrophage_paracrine_l2": 0.57214
+      },
+      "shared_core_4Axis": {
+        "ec_dS_CCL2": 51.92701,
+        "ec_dS_VCAM1": 5.5647,
+        "ec_dS_ICAM1": 26.26557,
+        "ec_dS_VEGFA": 7.99512,
+        "ec_dS_CXCL10": 9.86366,
+        "ec_dF_NO": -0.49286,
+        "ec_dF_ROS_AGE": 0.08139,
+        "ec_dx_TJ_mean": 0.01929,
+        "ec_paracrine_l2": 2.09096,
+        "macrophage_paracrine_l2": 1.06654
+      },
+      "fields_HG_only": {
+        "mean_leakage": 0.01304,
+        "p90_leakage": 0.03572,
+        "ec_mean_leakage": 0.31162,
+        "ec_p90_leakage": 0.46337,
+        "perivasc_mean_leakage": 0.12258,
+        "mean_recruitment": 0.1345,
+        "p90_recruitment": 0.26456,
+        "mean_fibrosis": 0.3947,
+        "p90_fibrosis": 0.71646
+      },
+      "fields_HG_Hypoxia": {
+        "mean_leakage": 0.1837,
+        "p90_leakage": 0.34375,
+        "ec_mean_leakage": 2.59305,
+        "ec_p90_leakage": 3.53744,
+        "perivasc_mean_leakage": 1.05211,
+        "mean_recruitment": 0.66158,
+        "p90_recruitment": 1.07217,
+        "mean_fibrosis": 0.53447,
+        "p90_fibrosis": 0.93611
+      },
+      "fields_4Axis": {
+        "mean_leakage": 0.46737,
+        "p90_leakage": 0.94692,
+        "ec_mean_leakage": 7.58584,
+        "ec_p90_leakage": 10.0781,
+        "perivasc_mean_leakage": 3.04794,
+        "mean_recruitment": 3.86657,
+        "p90_recruitment": 5.79084,
+        "mean_fibrosis": 0.59323,
+        "p90_fibrosis": 0.97142
+      },
+      "counterfactual_rescues": {
+        "baricitinib_1uM": {
+          "delta_Gstar_whole_mM": 0.743,
+          "delta_Gstar_tile_mM": 2.3634,
+          "pct_suppression_leakage": -0.44,
+          "pct_suppression_ec_leakage": 2.18,
+          "pct_suppression_recruitment": 14.61,
+          "pct_suppression_fibrosis": 25.44
+        },
+        "anti_vegfa": {
+          "delta_Gstar_whole_mM": 0.466,
+          "delta_Gstar_tile_mM": 1.7825,
+          "pct_suppression_leakage": 78.37,
+          "pct_suppression_ec_leakage": 65.05,
+          "pct_suppression_recruitment": 1.97,
+          "pct_suppression_fibrosis": 5.21
+        },
+        "anti_ccl2": {
+          "delta_Gstar_whole_mM": 0.262,
+          "delta_Gstar_tile_mM": 0.9723,
+          "pct_suppression_leakage": 0.05,
+          "pct_suppression_ec_leakage": 0.21,
+          "pct_suppression_recruitment": 24.93,
+          "pct_suppression_fibrosis": 1.8
+        },
+        "anti_tnfa": {
+          "delta_Gstar_whole_mM": 0.178,
+          "delta_Gstar_tile_mM": 0.6158,
+          "pct_suppression_leakage": 51.11,
+          "pct_suppression_ec_leakage": 46.19,
+          "pct_suppression_recruitment": 62.04,
+          "pct_suppression_fibrosis": -9.08
+        }
+      },
+      "elapsed_s": 168.4
+    },
+    {
+      "organ_bed": "renal",
+      "sample_id": "Renal_HK2844",
+      "donor_id": "HK2844",
+      "disease_state": "DKD",
+      "spatial_provenance": "REAL_SPATIAL_COSMX_SINGLE_CELL",
+      "n_total": 98300,
+      "n_routed": 19660,
+      "n_parenchyma": 78640,
+      "barrier_stoichiometry": {
+        "n_ec": 5800,
+        "n_mural_pericyte": 2221,
+        "mural_profiled": true,
+        "pericyte_to_ec_ratio": 0.3829,
+        "tj_baseline_sum": 1.3354,
+        "plvap_baseline_mean": 1.3185,
+        "tj_to_fenestration_ratio": 0.8833,
+        "sample_measured_tj_sum": 3.1154,
+        "sample_measured_plvap_mean": 1.771,
+        "sample_measured_R_TJ_Fen": 1.5663,
+        "ref_tj_inpanel_sum": 1.3069,
+        "sample_tj_reserve_depletion": 0.0,
+        "sample_plvap_excess": 0.4525,
+        "tj_dependency_leak_gain": 1.4115,
+        "pericyte_deficit_leak_gain": 1.1842
+      },
+      "metabolic_o2_demand_gain": 1.0544,
+      "zero_drift_5p5_max": 0.0,
+      "Gstar_HG_only_mM": 5.89,
+      "Gstar_HG_Hypoxia_mM": 5.644,
+      "Gstar_4Axis_mM": 5.549,
+      "tile_Gstar_HG_only_mM": 6.9409,
+      "tile_Gstar_HG_Hypoxia_mM": 6.3559,
+      "tile_Gstar_4Axis_mM": 5.9449,
+      "hypoxic_delta_tile_Gstar_mM": -0.585,
+      "shared_core_HG_Hypoxia": {
+        "ec_dS_CCL2": 4.08956,
+        "ec_dS_VCAM1": 0.02048,
+        "ec_dS_ICAM1": 1.58265,
+        "ec_dS_VEGFA": 0.94211,
+        "ec_dS_CXCL10": 0.00816,
+        "ec_dF_NO": -0.32213,
+        "ec_dF_ROS_AGE": 0.04096,
+        "ec_dx_TJ_mean": 0.03216,
+        "ec_paracrine_l2": 1.21341,
+        "macrophage_paracrine_l2": 0.58943
+      },
+      "shared_core_4Axis": {
+        "ec_dS_CCL2": 77.88033,
+        "ec_dS_VCAM1": 7.57871,
+        "ec_dS_ICAM1": 36.0845,
+        "ec_dS_VEGFA": 3.14438,
+        "ec_dS_CXCL10": 13.17702,
+        "ec_dF_NO": -0.51061,
+        "ec_dF_ROS_AGE": 0.07961,
+        "ec_dx_TJ_mean": 0.02242,
+        "ec_paracrine_l2": 2.25402,
+        "macrophage_paracrine_l2": 1.11574
+      },
+      "fields_HG_only": {
+        "mean_leakage": 0.02484,
+        "p90_leakage": 0.0599,
+        "ec_mean_leakage": 0.37779,
+        "ec_p90_leakage": 0.52167,
+        "perivasc_mean_leakage": 0.10476,
+        "mean_recruitment": 0.3075,
+        "p90_recruitment": 0.5902,
+        "mean_fibrosis": 1.02345,
+        "p90_fibrosis": 1.96049
+      },
+      "fields_HG_Hypoxia": {
+        "mean_leakage": 0.36213,
+        "p90_leakage": 0.64784,
+        "ec_mean_leakage": 3.21677,
+        "ec_p90_leakage": 4.03315,
+        "perivasc_mean_leakage": 0.96889,
+        "mean_recruitment": 1.16176,
+        "p90_recruitment": 1.87661,
+        "mean_fibrosis": 1.25738,
+        "p90_fibrosis": 2.34972
+      },
+      "fields_4Axis": {
+        "mean_leakage": 0.91876,
+        "p90_leakage": 1.72735,
+        "ec_mean_leakage": 9.16294,
+        "ec_p90_leakage": 11.21628,
+        "perivasc_mean_leakage": 2.72132,
+        "mean_recruitment": 6.99689,
+        "p90_recruitment": 10.45399,
+        "mean_fibrosis": 1.27675,
+        "p90_fibrosis": 2.18545
+      },
+      "counterfactual_rescues": {
+        "baricitinib_1uM": {
+          "delta_Gstar_whole_mM": 0.111,
+          "delta_Gstar_tile_mM": 1.1448,
+          "pct_suppression_leakage": -0.38,
+          "pct_suppression_ec_leakage": 1.84,
+          "pct_suppression_recruitment": 14.39,
+          "pct_suppression_fibrosis": 24.31
+        },
+        "anti_vegfa": {
+          "delta_Gstar_whole_mM": 0.061,
+          "delta_Gstar_tile_mM": 0.4993,
+          "pct_suppression_leakage": 78.08,
+          "pct_suppression_ec_leakage": 65.91,
+          "pct_suppression_recruitment": 0.94,
+          "pct_suppression_fibrosis": 2.31
+        },
+        "anti_ccl2": {
+          "delta_Gstar_whole_mM": 0.048,
+          "delta_Gstar_tile_mM": 0.3894,
+          "pct_suppression_leakage": 0.07,
+          "pct_suppression_ec_leakage": 0.18,
+          "pct_suppression_recruitment": 25.25,
+          "pct_suppression_fibrosis": 1.88
+        },
+        "anti_tnfa": {
+          "delta_Gstar_whole_mM": 0.051,
+          "delta_Gstar_tile_mM": 0.2901,
+          "pct_suppression_leakage": 50.58,
+          "pct_suppression_ec_leakage": 46.1,
+          "pct_suppression_recruitment": 61.63,
+          "pct_suppression_fibrosis": -14.97
+        }
+      },
+      "elapsed_s": 325.6
+    },
+    {
+      "organ_bed": "cardiac",
+      "sample_id": "Cardiac_CTRL_P17",
+      "donor_id": "Kuppe_P17",
+      "disease_state": "Cardiac_CTRL",
+      "spatial_provenance": "REAL_SPATIAL_VISIUM_KUPPE2022",
+      "n_total": 2049,
+      "n_routed": 1107,
+      "n_parenchyma": 942,
+      "barrier_stoichiometry": {
+        "n_ec": 907,
+        "n_mural_pericyte": 51,
+        "mural_profiled": true,
+        "pericyte_to_ec_ratio": 0.0562,
+        "tj_baseline_sum": 0.9052,
+        "plvap_baseline_mean": 0.0905,
+        "tj_to_fenestration_ratio": 2.8053,
+        "sample_measured_tj_sum": 1.0253,
+        "sample_measured_plvap_mean": 0.0376,
+        "sample_measured_R_TJ_Fen": 3.7388,
+        "ref_tj_inpanel_sum": 0.8805,
+        "sample_tj_reserve_depletion": 0.0,
+        "sample_plvap_excess": 0.0,
+        "tj_dependency_leak_gain": 1.8687,
+        "pericyte_deficit_leak_gain": 1.4684
+      },
+      "metabolic_o2_demand_gain": 1.4369,
+      "zero_drift_5p5_max": 0.0,
+      "Gstar_HG_only_mM": 6.345,
+      "Gstar_HG_Hypoxia_mM": 6.03,
+      "Gstar_4Axis_mM": 5.724,
+      "tile_Gstar_HG_only_mM": 6.5235,
+      "tile_Gstar_HG_Hypoxia_mM": 6.1341,
+      "tile_Gstar_4Axis_mM": 5.799,
+      "hypoxic_delta_tile_Gstar_mM": -0.3894,
+      "shared_core_HG_Hypoxia": {
+        "ec_dS_CCL2": 3.41614,
+        "ec_dS_VCAM1": 0.01753,
+        "ec_dS_ICAM1": 0.57295,
+        "ec_dS_VEGFA": 0.44456,
+        "ec_dS_CXCL10": 0.00402,
+        "ec_dF_NO": -0.37976,
+        "ec_dF_ROS_AGE": 0.01545,
+        "ec_dx_TJ_mean": 0.04195,
+        "ec_paracrine_l2": 1.22577,
+        "macrophage_paracrine_l2": 0.49825
+      },
+      "shared_core_4Axis": {
+        "ec_dS_CCL2": 65.97218,
+        "ec_dS_VCAM1": 2.87783,
+        "ec_dS_ICAM1": 12.50328,
+        "ec_dS_VEGFA": 1.27413,
+        "ec_dS_CXCL10": 6.59806,
+        "ec_dF_NO": -0.60301,
+        "ec_dF_ROS_AGE": 0.08422,
+        "ec_dx_TJ_mean": 0.05784,
+        "ec_paracrine_l2": 2.27981,
+        "macrophage_paracrine_l2": 0.96627
+      },
+      "fields_HG_only": {
+        "mean_leakage": 0.06332,
+        "p90_leakage": 0.1072,
+        "ec_mean_leakage": 0.62801,
+        "ec_p90_leakage": 0.80676,
+        "perivasc_mean_leakage": 0.62801,
+        "mean_recruitment": 0.16689,
+        "p90_recruitment": 0.28991,
+        "mean_fibrosis": 0.11737,
+        "p90_fibrosis": 0.19868
+      },
+      "fields_HG_Hypoxia": {
+        "mean_leakage": 0.62088,
+        "p90_leakage": 0.94277,
+        "ec_mean_leakage": 5.77793,
+        "ec_p90_leakage": 6.94989,
+        "perivasc_mean_leakage": 5.77793,
+        "mean_recruitment": 0.33743,
+        "p90_recruitment": 0.51365,
+        "mean_fibrosis": 0.15087,
+        "p90_fibrosis": 0.24543
+      },
+      "fields_4Axis": {
+        "mean_leakage": 1.47571,
+        "p90_leakage": 2.30876,
+        "ec_mean_leakage": 14.03481,
+        "ec_p90_leakage": 16.82791,
+        "perivasc_mean_leakage": 14.03481,
+        "mean_recruitment": 1.95969,
+        "p90_recruitment": 2.68785,
+        "mean_fibrosis": 0.2424,
+        "p90_fibrosis": 0.36837
+      },
+      "counterfactual_rescues": {
+        "baricitinib_1uM": {
+          "delta_Gstar_whole_mM": 1.011,
+          "delta_Gstar_tile_mM": 1.3236,
+          "pct_suppression_leakage": 1.43,
+          "pct_suppression_ec_leakage": 1.66,
+          "pct_suppression_recruitment": 19.54,
+          "pct_suppression_fibrosis": 32.23
+        },
+        "anti_vegfa": {
+          "delta_Gstar_whole_mM": 0.116,
+          "delta_Gstar_tile_mM": 0.1304,
+          "pct_suppression_leakage": 70.09,
+          "pct_suppression_ec_leakage": 68.45,
+          "pct_suppression_recruitment": 0.6,
+          "pct_suppression_fibrosis": 1.5
+        },
+        "anti_ccl2": {
+          "delta_Gstar_whole_mM": 0.698,
+          "delta_Gstar_tile_mM": 0.8071,
+          "pct_suppression_leakage": 0.3,
+          "pct_suppression_ec_leakage": 0.33,
+          "pct_suppression_recruitment": 29.77,
+          "pct_suppression_fibrosis": 2.31
+        },
+        "anti_tnfa": {
+          "delta_Gstar_whole_mM": 0.148,
+          "delta_Gstar_tile_mM": 0.167,
+          "pct_suppression_leakage": 42.97,
+          "pct_suppression_ec_leakage": 42.81,
+          "pct_suppression_recruitment": 57.29,
+          "pct_suppression_fibrosis": 7.62
+        }
+      },
+      "elapsed_s": 15.6
+    },
+    {
+      "organ_bed": "cardiac",
+      "sample_id": "Cardiac_CTRL_P8",
+      "donor_id": "Kuppe_P8",
+      "disease_state": "Cardiac_CTRL",
+      "spatial_provenance": "REAL_SPATIAL_VISIUM_KUPPE2022",
+      "n_total": 2461,
+      "n_routed": 1545,
+      "n_parenchyma": 916,
+      "barrier_stoichiometry": {
+        "n_ec": 1253,
+        "n_mural_pericyte": 139,
+        "mural_profiled": true,
+        "pericyte_to_ec_ratio": 0.1109,
+        "tj_baseline_sum": 0.9052,
+        "plvap_baseline_mean": 0.0905,
+        "tj_to_fenestration_ratio": 2.8053,
+        "sample_measured_tj_sum": 0.7671,
+        "sample_measured_plvap_mean": 0.0467,
+        "sample_measured_R_TJ_Fen": 2.7537,
+        "ref_tj_inpanel_sum": 0.8805,
+        "sample_tj_reserve_depletion": 0.1003,
+        "sample_plvap_excess": 0.0,
+        "tj_dependency_leak_gain": 1.8687,
+        "pericyte_deficit_leak_gain": 1.4006
+      },
+      "metabolic_o2_demand_gain": 1.4324,
+      "zero_drift_5p5_max": 0.0,
+      "Gstar_HG_only_mM": 5.912,
+      "Gstar_HG_Hypoxia_mM": 5.732,
+      "Gstar_4Axis_mM": 5.599,
+      "tile_Gstar_HG_only_mM": 6.1612,
+      "tile_Gstar_HG_Hypoxia_mM": 5.9083,
+      "tile_Gstar_4Axis_mM": 5.7221,
+      "hypoxic_delta_tile_Gstar_mM": -0.2529,
+      "shared_core_HG_Hypoxia": {
+        "ec_dS_CCL2": 4.66396,
+        "ec_dS_VCAM1": 0.0189,
+        "ec_dS_ICAM1": 0.63534,
+        "ec_dS_VEGFA": 0.4232,
+        "ec_dS_CXCL10": 0.00395,
+        "ec_dF_NO": -0.3948,
+        "ec_dF_ROS_AGE": 0.01659,
+        "ec_dx_TJ_mean": 0.04131,
+        "ec_paracrine_l2": 1.40082,
+        "macrophage_paracrine_l2": 0.61313
+      },
+      "shared_core_4Axis": {
+        "ec_dS_CCL2": 82.95696,
+        "ec_dS_VCAM1": 2.66471,
+        "ec_dS_ICAM1": 12.9671,
+        "ec_dS_VEGFA": 1.20834,
+        "ec_dS_CXCL10": 6.51339,
+        "ec_dF_NO": -0.60919,
+        "ec_dF_ROS_AGE": 0.08521,
+        "ec_dx_TJ_mean": 0.05775,
+        "ec_paracrine_l2": 2.3299,
+        "macrophage_paracrine_l2": 1.01641
+      },
+      "fields_HG_only": {
+        "mean_leakage": 0.09534,
+        "p90_leakage": 0.17189,
+        "ec_mean_leakage": 0.81553,
+        "ec_p90_leakage": 1.02148,
+        "perivasc_mean_leakage": 0.81553,
+        "mean_recruitment": 0.23588,
+        "p90_recruitment": 0.40602,
+        "mean_fibrosis": 0.19373,
+        "p90_fibrosis": 0.33831
+      },
+      "fields_HG_Hypoxia": {
+        "mean_leakage": 0.83962,
+        "p90_leakage": 1.33504,
+        "ec_mean_leakage": 6.87464,
+        "ec_p90_leakage": 7.84023,
+        "perivasc_mean_leakage": 6.87464,
+        "mean_recruitment": 0.44393,
+        "p90_recruitment": 0.66486,
+        "mean_fibrosis": 0.23945,
+        "p90_fibrosis": 0.40019
+      },
+      "fields_4Axis": {
+        "mean_leakage": 2.03205,
+        "p90_leakage": 3.33723,
+        "ec_mean_leakage": 16.8742,
+        "ec_p90_leakage": 19.21053,
+        "perivasc_mean_leakage": 16.8742,
+        "mean_recruitment": 2.28107,
+        "p90_recruitment": 3.16038,
+        "mean_fibrosis": 0.37856,
+        "p90_fibrosis": 0.58614
+      },
+      "counterfactual_rescues": {
+        "baricitinib_1uM": {
+          "delta_Gstar_whole_mM": 0.414,
+          "delta_Gstar_tile_mM": 0.6046,
+          "pct_suppression_leakage": 1.13,
+          "pct_suppression_ec_leakage": 1.26,
+          "pct_suppression_recruitment": 18.28,
+          "pct_suppression_fibrosis": 31.52
+        },
+        "anti_vegfa": {
+          "delta_Gstar_whole_mM": 0.028,
+          "delta_Gstar_tile_mM": 0.0609,
+          "pct_suppression_leakage": 69.03,
+          "pct_suppression_ec_leakage": 67.97,
+          "pct_suppression_recruitment": 0.43,
+          "pct_suppression_fibrosis": 0.87
+        },
+        "anti_ccl2": {
+          "delta_Gstar_whole_mM": 0.3,
+          "delta_Gstar_tile_mM": 0.42,
+          "pct_suppression_leakage": 0.23,
+          "pct_suppression_ec_leakage": 0.24,
+          "pct_suppression_recruitment": 29.91,
+          "pct_suppression_fibrosis": 1.44
+        },
+        "anti_tnfa": {
+          "delta_Gstar_whole_mM": 0.035,
+          "delta_Gstar_tile_mM": 0.0635,
+          "pct_suppression_leakage": 43.42,
+          "pct_suppression_ec_leakage": 43.32,
+          "pct_suppression_recruitment": 55.93,
+          "pct_suppression_fibrosis": 2.65
+        }
+      },
+      "elapsed_s": 19.4
+    },
+    {
+      "organ_bed": "cardiac",
+      "sample_id": "Cardiac_RZ_P11",
+      "donor_id": "Kuppe_P11",
+      "disease_state": "Cardiac_RZ",
+      "spatial_provenance": "REAL_SPATIAL_VISIUM_KUPPE2022",
+      "n_total": 2029,
+      "n_routed": 1878,
+      "n_parenchyma": 151,
+      "barrier_stoichiometry": {
+        "n_ec": 1368,
+        "n_mural_pericyte": 143,
+        "mural_profiled": true,
+        "pericyte_to_ec_ratio": 0.1045,
+        "tj_baseline_sum": 0.9052,
+        "plvap_baseline_mean": 0.0905,
+        "tj_to_fenestration_ratio": 2.8053,
+        "sample_measured_tj_sum": 1.0372,
+        "sample_measured_plvap_mean": 0.2984,
+        "sample_measured_R_TJ_Fen": 1.9825,
+        "ref_tj_inpanel_sum": 0.8805,
+        "sample_tj_reserve_depletion": 0.0,
+        "sample_plvap_excess": 0.2079,
+        "tj_dependency_leak_gain": 1.8687,
+        "pericyte_deficit_leak_gain": 1.408
+      },
+      "metabolic_o2_demand_gain": 1.4261,
+      "zero_drift_5p5_max": 0.0,
+      "Gstar_HG_only_mM": 5.566,
+      "Gstar_HG_Hypoxia_mM": 5.523,
+      "Gstar_4Axis_mM": 5.506,
+      "tile_Gstar_HG_only_mM": 5.6292,
+      "tile_Gstar_HG_Hypoxia_mM": 5.5817,
+      "tile_Gstar_4Axis_mM": 5.5602,
+      "hypoxic_delta_tile_Gstar_mM": -0.0475,
+      "shared_core_HG_Hypoxia": {
+        "ec_dS_CCL2": 3.63285,
+        "ec_dS_VCAM1": 0.02164,
+        "ec_dS_ICAM1": 0.73632,
+        "ec_dS_VEGFA": 0.41385,
+        "ec_dS_CXCL10": 0.00416,
+        "ec_dF_NO": -0.43313,
+        "ec_dF_ROS_AGE": 0.02065,
+        "ec_dx_TJ_mean": 0.04284,
+        "ec_paracrine_l2": 1.65239,
+        "macrophage_paracrine_l2": 0.59969
+      },
+      "shared_core_4Axis": {
+        "ec_dS_CCL2": 60.78788,
+        "ec_dS_VCAM1": 2.99576,
+        "ec_dS_ICAM1": 13.79501,
+        "ec_dS_VEGFA": 1.12501,
+        "ec_dS_CXCL10": 7.09827,
+        "ec_dF_NO": -0.63936,
+        "ec_dF_ROS_AGE": 0.0795,
+        "ec_dx_TJ_mean": 0.05669,
+        "ec_paracrine_l2": 2.44425,
+        "macrophage_paracrine_l2": 0.85512
+      },
+      "fields_HG_only": {
+        "mean_leakage": 0.15241,
+        "p90_leakage": 0.23409,
+        "ec_mean_leakage": 1.00292,
+        "ec_p90_leakage": 1.24471,
+        "perivasc_mean_leakage": 1.00292,
+        "mean_recruitment": 0.30831,
+        "p90_recruitment": 0.47405,
+        "mean_fibrosis": 0.27226,
+        "p90_fibrosis": 0.40106
+      },
+      "fields_HG_Hypoxia": {
+        "mean_leakage": 1.19735,
+        "p90_leakage": 1.66312,
+        "ec_mean_leakage": 7.70891,
+        "ec_p90_leakage": 8.78859,
+        "perivasc_mean_leakage": 7.70891,
+        "mean_recruitment": 0.51377,
+        "p90_recruitment": 0.70736,
+        "mean_fibrosis": 0.3213,
+        "p90_fibrosis": 0.46562
+      },
+      "fields_4Axis": {
+        "mean_leakage": 2.77972,
+        "p90_leakage": 3.95508,
+        "ec_mean_leakage": 18.072,
+        "ec_p90_leakage": 20.45393,
+        "perivasc_mean_leakage": 18.072,
+        "mean_recruitment": 2.46585,
+        "p90_recruitment": 3.29847,
+        "mean_fibrosis": 0.45901,
+        "p90_fibrosis": 0.61934
+      },
+      "counterfactual_rescues": {
+        "baricitinib_1uM": {
+          "delta_Gstar_whole_mM": 0.046,
+          "delta_Gstar_tile_mM": 0.0543,
+          "pct_suppression_leakage": 1.48,
+          "pct_suppression_ec_leakage": 1.44,
+          "pct_suppression_recruitment": 18.32,
+          "pct_suppression_fibrosis": 24.02
+        },
+        "anti_vegfa": {
+          "delta_Gstar_whole_mM": 0.005,
+          "delta_Gstar_tile_mM": 0.0059,
+          "pct_suppression_leakage": 66.89,
+          "pct_suppression_ec_leakage": 66.52,
+          "pct_suppression_recruitment": 0.25,
+          "pct_suppression_fibrosis": 0.35
+        },
+        "anti_ccl2": {
+          "delta_Gstar_whole_mM": 0.028,
+          "delta_Gstar_tile_mM": 0.0344,
+          "pct_suppression_leakage": 0.22,
+          "pct_suppression_ec_leakage": 0.22,
+          "pct_suppression_recruitment": 26.28,
+          "pct_suppression_fibrosis": 0.46
+        },
+        "anti_tnfa": {
+          "delta_Gstar_whole_mM": 0.004,
+          "delta_Gstar_tile_mM": 0.0047,
+          "pct_suppression_leakage": 41.23,
+          "pct_suppression_ec_leakage": 41.42,
+          "pct_suppression_recruitment": 54.15,
+          "pct_suppression_fibrosis": 5.72
+        }
+      },
+      "elapsed_s": 20.8
+    },
+    {
+      "organ_bed": "cardiac",
+      "sample_id": "Cardiac_BZ_P2",
+      "donor_id": "Kuppe_P2",
+      "disease_state": "Cardiac_BZ",
+      "spatial_provenance": "REAL_SPATIAL_VISIUM_KUPPE2022",
+      "n_total": 3377,
+      "n_routed": 1182,
+      "n_parenchyma": 2195,
+      "barrier_stoichiometry": {
+        "n_ec": 719,
+        "n_mural_pericyte": 175,
+        "mural_profiled": true,
+        "pericyte_to_ec_ratio": 0.2434,
+        "tj_baseline_sum": 0.9052,
+        "plvap_baseline_mean": 0.0905,
+        "tj_to_fenestration_ratio": 2.8053,
+        "sample_measured_tj_sum": 0.9158,
+        "sample_measured_plvap_mean": 0.1559,
+        "sample_measured_R_TJ_Fen": 2.3794,
+        "ref_tj_inpanel_sum": 0.8805,
+        "sample_tj_reserve_depletion": 0.0,
+        "sample_plvap_excess": 0.0654,
+        "tj_dependency_leak_gain": 1.8687,
+        "pericyte_deficit_leak_gain": 1.2744
+      },
+      "metabolic_o2_demand_gain": 1.4421,
+      "zero_drift_5p5_max": 0.0,
+      "Gstar_HG_only_mM": 5.866,
+      "Gstar_HG_Hypoxia_mM": 5.628,
+      "Gstar_4Axis_mM": 5.554,
+      "tile_Gstar_HG_only_mM": 6.0153,
+      "tile_Gstar_HG_Hypoxia_mM": 5.7187,
+      "tile_Gstar_4Axis_mM": 5.6297,
+      "hypoxic_delta_tile_Gstar_mM": -0.2966,
+      "shared_core_HG_Hypoxia": {
+        "ec_dS_CCL2": 3.25221,
+        "ec_dS_VCAM1": 0.02078,
+        "ec_dS_ICAM1": 0.5762,
+        "ec_dS_VEGFA": 0.53428,
+        "ec_dS_CXCL10": 0.0,
+        "ec_dF_NO": -0.42748,
+        "ec_dF_ROS_AGE": 0.03501,
+        "ec_dx_TJ_mean": 0.04586,
+        "ec_paracrine_l2": 1.55427,
+        "macrophage_paracrine_l2": 0.73456
+      },
+      "shared_core_4Axis": {
+        "ec_dS_CCL2": 52.58763,
+        "ec_dS_VCAM1": 2.46553,
+        "ec_dS_ICAM1": 10.93975,
+        "ec_dS_VEGFA": 1.43485,
+        "ec_dS_CXCL10": 5.94751,
+        "ec_dF_NO": -0.62896,
+        "ec_dF_ROS_AGE": 0.0928,
+        "ec_dx_TJ_mean": 0.0566,
+        "ec_paracrine_l2": 2.2752,
+        "macrophage_paracrine_l2": 1.03601
+      },
+      "fields_HG_only": {
+        "mean_leakage": 0.03711,
+        "p90_leakage": 0.07767,
+        "ec_mean_leakage": 0.7357,
+        "ec_p90_leakage": 0.94906,
+        "perivasc_mean_leakage": 0.7357,
+        "mean_recruitment": 0.0943,
+        "p90_recruitment": 0.18466,
+        "mean_fibrosis": 0.14547,
+        "p90_fibrosis": 0.25241
+      },
+      "fields_HG_Hypoxia": {
+        "mean_leakage": 0.44467,
+        "p90_leakage": 0.83168,
+        "ec_mean_leakage": 7.67171,
+        "ec_p90_leakage": 9.5956,
+        "perivasc_mean_leakage": 7.67171,
+        "mean_recruitment": 0.32687,
+        "p90_recruitment": 0.45968,
+        "mean_fibrosis": 0.21282,
+        "p90_fibrosis": 0.34995
+      },
+      "fields_4Axis": {
+        "mean_leakage": 0.94623,
+        "p90_leakage": 1.82842,
+        "ec_mean_leakage": 16.9692,
+        "ec_p90_leakage": 20.90305,
+        "perivasc_mean_leakage": 16.9692,
+        "mean_recruitment": 1.48209,
+        "p90_recruitment": 2.06748,
+        "mean_fibrosis": 0.30239,
+        "p90_fibrosis": 0.45165
+      },
+      "counterfactual_rescues": {
+        "baricitinib_1uM": {
+          "delta_Gstar_whole_mM": 0.137,
+          "delta_Gstar_tile_mM": 0.2043,
+          "pct_suppression_leakage": 0.84,
+          "pct_suppression_ec_leakage": 1.34,
+          "pct_suppression_recruitment": 12.27,
+          "pct_suppression_fibrosis": 36.66
+        },
+        "anti_vegfa": {
+          "delta_Gstar_whole_mM": 0.033,
+          "delta_Gstar_tile_mM": 0.0409,
+          "pct_suppression_leakage": 73.39,
+          "pct_suppression_ec_leakage": 69.7,
+          "pct_suppression_recruitment": 1.54,
+          "pct_suppression_fibrosis": 3.58
+        },
+        "anti_ccl2": {
+          "delta_Gstar_whole_mM": 0.094,
+          "delta_Gstar_tile_mM": 0.1165,
+          "pct_suppression_leakage": 0.3,
+          "pct_suppression_ec_leakage": 0.38,
+          "pct_suppression_recruitment": 33.51,
+          "pct_suppression_fibrosis": 3.99
+        },
+        "anti_tnfa": {
+          "delta_Gstar_whole_mM": 0.028,
+          "delta_Gstar_tile_mM": 0.0365,
+          "pct_suppression_leakage": 40.67,
+          "pct_suppression_ec_leakage": 40.17,
+          "pct_suppression_recruitment": 62.55,
+          "pct_suppression_fibrosis": -4.39
+        }
+      },
+      "elapsed_s": 18.9
+    },
+    {
+      "organ_bed": "cardiac",
+      "sample_id": "Cardiac_BZ_P3",
+      "donor_id": "Kuppe_P3",
+      "disease_state": "Cardiac_BZ",
+      "spatial_provenance": "REAL_SPATIAL_VISIUM_KUPPE2022",
+      "n_total": 4662,
+      "n_routed": 2816,
+      "n_parenchyma": 1846,
+      "barrier_stoichiometry": {
+        "n_ec": 2040,
+        "n_mural_pericyte": 152,
+        "mural_profiled": true,
+        "pericyte_to_ec_ratio": 0.0745,
+        "tj_baseline_sum": 0.9052,
+        "plvap_baseline_mean": 0.0905,
+        "tj_to_fenestration_ratio": 2.8053,
+        "sample_measured_tj_sum": 0.9387,
+        "sample_measured_plvap_mean": 0.1715,
+        "sample_measured_R_TJ_Fen": 2.3459,
+        "ref_tj_inpanel_sum": 0.8805,
+        "sample_tj_reserve_depletion": 0.0,
+        "sample_plvap_excess": 0.081,
+        "tj_dependency_leak_gain": 1.8687,
+        "pericyte_deficit_leak_gain": 1.4445
+      },
+      "metabolic_o2_demand_gain": 1.3642,
+      "zero_drift_5p5_max": 0.0,
+      "Gstar_HG_only_mM": 5.529,
+      "Gstar_HG_Hypoxia_mM": 5.507,
+      "Gstar_4Axis_mM": 5.502,
+      "tile_Gstar_HG_only_mM": 5.5397,
+      "tile_Gstar_HG_Hypoxia_mM": 5.5095,
+      "tile_Gstar_4Axis_mM": 5.503,
+      "hypoxic_delta_tile_Gstar_mM": -0.0302,
+      "shared_core_HG_Hypoxia": {
+        "ec_dS_CCL2": 7.76766,
+        "ec_dS_VCAM1": 0.0246,
+        "ec_dS_ICAM1": 0.66009,
+        "ec_dS_VEGFA": 0.50106,
+        "ec_dS_CXCL10": 0.0037,
+        "ec_dF_NO": -0.44733,
+        "ec_dF_ROS_AGE": 0.04049,
+        "ec_dx_TJ_mean": 0.04442,
+        "ec_paracrine_l2": 1.79041,
+        "macrophage_paracrine_l2": 0.80341
+      },
+      "shared_core_4Axis": {
+        "ec_dS_CCL2": 112.4193,
+        "ec_dS_VCAM1": 2.57919,
+        "ec_dS_ICAM1": 11.40173,
+        "ec_dS_VEGFA": 1.33194,
+        "ec_dS_CXCL10": 6.04189,
+        "ec_dF_NO": -0.63258,
+        "ec_dF_ROS_AGE": 0.09648,
+        "ec_dx_TJ_mean": 0.05112,
+        "ec_paracrine_l2": 2.37329,
+        "macrophage_paracrine_l2": 1.06386
+      },
+      "fields_HG_only": {
+        "mean_leakage": 0.10472,
+        "p90_leakage": 0.19124,
+        "ec_mean_leakage": 1.04658,
+        "ec_p90_leakage": 1.38946,
+        "perivasc_mean_leakage": 1.04658,
+        "mean_recruitment": 0.26965,
+        "p90_recruitment": 0.47083,
+        "mean_fibrosis": 0.4774,
+        "p90_fibrosis": 0.69929
+      },
+      "fields_HG_Hypoxia": {
+        "mean_leakage": 0.92117,
+        "p90_leakage": 1.4466,
+        "ec_mean_leakage": 8.72377,
+        "ec_p90_leakage": 9.94935,
+        "perivasc_mean_leakage": 8.72377,
+        "mean_recruitment": 0.55536,
+        "p90_recruitment": 0.76602,
+        "mean_fibrosis": 0.5911,
+        "p90_fibrosis": 0.83285
+      },
+      "fields_4Axis": {
+        "mean_leakage": 2.03272,
+        "p90_leakage": 3.27346,
+        "ec_mean_leakage": 19.54056,
+        "ec_p90_leakage": 22.24666,
+        "perivasc_mean_leakage": 19.54056,
+        "mean_recruitment": 2.18938,
+        "p90_recruitment": 2.93867,
+        "mean_fibrosis": 0.73242,
+        "p90_fibrosis": 0.96423
+      },
+      "counterfactual_rescues": {
+        "baricitinib_1uM": {
+          "delta_Gstar_whole_mM": 0.023,
+          "delta_Gstar_tile_mM": 0.0253,
+          "pct_suppression_leakage": 1.0,
+          "pct_suppression_ec_leakage": 1.08,
+          "pct_suppression_recruitment": 14.7,
+          "pct_suppression_fibrosis": 26.69
+        },
+        "anti_vegfa": {
+          "delta_Gstar_whole_mM": 0.003,
+          "delta_Gstar_tile_mM": 0.0038,
+          "pct_suppression_leakage": 69.26,
+          "pct_suppression_ec_leakage": 68.07,
+          "pct_suppression_recruitment": 0.31,
+          "pct_suppression_fibrosis": 0.55
+        },
+        "anti_ccl2": {
+          "delta_Gstar_whole_mM": 0.016,
+          "delta_Gstar_tile_mM": 0.017,
+          "pct_suppression_leakage": 0.13,
+          "pct_suppression_ec_leakage": 0.14,
+          "pct_suppression_recruitment": 32.86,
+          "pct_suppression_fibrosis": 0.98
+        },
+        "anti_tnfa": {
+          "delta_Gstar_whole_mM": 0.001,
+          "delta_Gstar_tile_mM": 0.0015,
+          "pct_suppression_leakage": 40.48,
+          "pct_suppression_ec_leakage": 40.44,
+          "pct_suppression_recruitment": 55.06,
+          "pct_suppression_fibrosis": -4.06
+        }
+      },
+      "elapsed_s": 31.5
+    },
+    {
+      "organ_bed": "cardiac",
+      "sample_id": "Cardiac_IZ_P2",
+      "donor_id": "Kuppe_P2",
+      "disease_state": "Cardiac_IZ",
+      "spatial_provenance": "REAL_SPATIAL_VISIUM_KUPPE2022",
+      "n_total": 4278,
+      "n_routed": 3813,
+      "n_parenchyma": 465,
+      "barrier_stoichiometry": {
+        "n_ec": 1547,
+        "n_mural_pericyte": 299,
+        "mural_profiled": true,
+        "pericyte_to_ec_ratio": 0.1933,
+        "tj_baseline_sum": 0.9052,
+        "plvap_baseline_mean": 0.0905,
+        "tj_to_fenestration_ratio": 2.8053,
+        "sample_measured_tj_sum": 1.1239,
+        "sample_measured_plvap_mean": 0.4464,
+        "sample_measured_R_TJ_Fen": 1.6856,
+        "ref_tj_inpanel_sum": 0.8805,
+        "sample_tj_reserve_depletion": 0.0,
+        "sample_plvap_excess": 0.3559,
+        "tj_dependency_leak_gain": 1.8687,
+        "pericyte_deficit_leak_gain": 1.3166
+      },
+      "metabolic_o2_demand_gain": 1.4205,
+      "zero_drift_5p5_max": 0.0,
+      "Gstar_HG_only_mM": 5.511,
+      "Gstar_HG_Hypoxia_mM": 5.503,
+      "Gstar_4Axis_mM": 5.502,
+      "tile_Gstar_HG_only_mM": 5.5387,
+      "tile_Gstar_HG_Hypoxia_mM": 5.5076,
+      "tile_Gstar_4Axis_mM": 5.5039,
+      "hypoxic_delta_tile_Gstar_mM": -0.0311,
+      "shared_core_HG_Hypoxia": {
+        "ec_dS_CCL2": 6.14689,
+        "ec_dS_VCAM1": 0.02547,
+        "ec_dS_ICAM1": 0.71494,
+        "ec_dS_VEGFA": 0.49882,
+        "ec_dS_CXCL10": 0.0,
+        "ec_dF_NO": -0.4571,
+        "ec_dF_ROS_AGE": 0.03359,
+        "ec_dx_TJ_mean": 0.04523,
+        "ec_paracrine_l2": 1.75539,
+        "macrophage_paracrine_l2": 0.67725
+      },
+      "shared_core_4Axis": {
+        "ec_dS_CCL2": 88.03493,
+        "ec_dS_VCAM1": 2.60949,
+        "ec_dS_ICAM1": 12.29891,
+        "ec_dS_VEGFA": 1.29471,
+        "ec_dS_CXCL10": 6.03576,
+        "ec_dF_NO": -0.63521,
+        "ec_dF_ROS_AGE": 0.08698,
+        "ec_dx_TJ_mean": 0.05698,
+        "ec_paracrine_l2": 2.2788,
+        "macrophage_paracrine_l2": 0.84463
+      },
+      "fields_HG_only": {
+        "mean_leakage": 0.09778,
+        "p90_leakage": 0.21785,
+        "ec_mean_leakage": 1.17553,
+        "ec_p90_leakage": 1.43091,
+        "perivasc_mean_leakage": 1.17553,
+        "mean_recruitment": 0.28139,
+        "p90_recruitment": 0.5557,
+        "mean_fibrosis": 0.64032,
+        "p90_fibrosis": 1.03179
+      },
+      "fields_HG_Hypoxia": {
+        "mean_leakage": 0.86237,
+        "p90_leakage": 1.65212,
+        "ec_mean_leakage": 9.79465,
+        "ec_p90_leakage": 11.51762,
+        "perivasc_mean_leakage": 9.79465,
+        "mean_recruitment": 0.58207,
+        "p90_recruitment": 0.88403,
+        "mean_fibrosis": 0.76615,
+        "p90_fibrosis": 1.17658
+      },
+      "fields_4Axis": {
+        "mean_leakage": 1.79311,
+        "p90_leakage": 3.62589,
+        "ec_mean_leakage": 20.89628,
+        "ec_p90_leakage": 23.93298,
+        "perivasc_mean_leakage": 20.89628,
+        "mean_recruitment": 1.65398,
+        "p90_recruitment": 2.95303,
+        "mean_fibrosis": 0.90316,
+        "p90_fibrosis": 1.23731
+      },
+      "counterfactual_rescues": {
+        "baricitinib_1uM": {
+          "delta_Gstar_whole_mM": 0.008,
+          "delta_Gstar_tile_mM": 0.016,
+          "pct_suppression_leakage": 2.33,
+          "pct_suppression_ec_leakage": 2.18,
+          "pct_suppression_recruitment": 14.35,
+          "pct_suppression_fibrosis": 17.0
+        },
+        "anti_vegfa": {
+          "delta_Gstar_whole_mM": 0.001,
+          "delta_Gstar_tile_mM": 0.0079,
+          "pct_suppression_leakage": 67.45,
+          "pct_suppression_ec_leakage": 66.48,
+          "pct_suppression_recruitment": 0.31,
+          "pct_suppression_fibrosis": 0.47
+        },
+        "anti_ccl2": {
+          "delta_Gstar_whole_mM": 0.003,
+          "delta_Gstar_tile_mM": 0.0087,
+          "pct_suppression_leakage": 0.18,
+          "pct_suppression_ec_leakage": 0.19,
+          "pct_suppression_recruitment": 26.48,
+          "pct_suppression_fibrosis": 0.34
+        },
+        "anti_tnfa": {
+          "delta_Gstar_whole_mM": 0.0,
+          "delta_Gstar_tile_mM": 0.0013,
+          "pct_suppression_leakage": 36.7,
+          "pct_suppression_ec_leakage": 37.36,
+          "pct_suppression_recruitment": 46.84,
+          "pct_suppression_fibrosis": 7.19
+        }
+      },
+      "elapsed_s": 36.8
+    },
+    {
+      "organ_bed": "cardiac",
+      "sample_id": "Cardiac_IZ_P10",
+      "donor_id": "Kuppe_P10",
+      "disease_state": "Cardiac_IZ",
+      "spatial_provenance": "REAL_SPATIAL_VISIUM_KUPPE2022",
+      "n_total": 3656,
+      "n_routed": 3380,
+      "n_parenchyma": 276,
+      "barrier_stoichiometry": {
+        "n_ec": 1634,
+        "n_mural_pericyte": 124,
+        "mural_profiled": true,
+        "pericyte_to_ec_ratio": 0.0759,
+        "tj_baseline_sum": 0.9052,
+        "plvap_baseline_mean": 0.0905,
+        "tj_to_fenestration_ratio": 2.8053,
+        "sample_measured_tj_sum": 1.5156,
+        "sample_measured_plvap_mean": 0.0864,
+        "sample_measured_R_TJ_Fen": 4.6538,
+        "ref_tj_inpanel_sum": 0.8805,
+        "sample_tj_reserve_depletion": 0.0,
+        "sample_plvap_excess": 0.0,
+        "tj_dependency_leak_gain": 1.8687,
+        "pericyte_deficit_leak_gain": 1.4428
+      },
+      "metabolic_o2_demand_gain": 1.4235,
+      "zero_drift_5p5_max": 0.0,
+      "Gstar_HG_only_mM": 5.511,
+      "Gstar_HG_Hypoxia_mM": 5.502,
+      "Gstar_4Axis_mM": 5.501,
+      "tile_Gstar_HG_only_mM": 5.5806,
+      "tile_Gstar_HG_Hypoxia_mM": 5.5669,
+      "tile_Gstar_4Axis_mM": 5.5647,
+      "hypoxic_delta_tile_Gstar_mM": -0.0137,
+      "shared_core_HG_Hypoxia": {
+        "ec_dS_CCL2": 5.90982,
+        "ec_dS_VCAM1": 0.02246,
+        "ec_dS_ICAM1": 0.64672,
+        "ec_dS_VEGFA": 0.42519,
+        "ec_dS_CXCL10": 0.00379,
+        "ec_dF_NO": -0.44495,
+        "ec_dF_ROS_AGE": 0.04004,
+        "ec_dx_TJ_mean": 0.04682,
+        "ec_paracrine_l2": 1.61994,
+        "macrophage_paracrine_l2": 0.64273
+      },
+      "shared_core_4Axis": {
+        "ec_dS_CCL2": 89.71033,
+        "ec_dS_VCAM1": 2.82653,
+        "ec_dS_ICAM1": 11.83441,
+        "ec_dS_VEGFA": 1.10184,
+        "ec_dS_CXCL10": 6.22649,
+        "ec_dF_NO": -0.63329,
+        "ec_dF_ROS_AGE": 0.08835,
+        "ec_dx_TJ_mean": 0.05771,
+        "ec_paracrine_l2": 2.28562,
+        "macrophage_paracrine_l2": 0.83925
+      },
+      "fields_HG_only": {
+        "mean_leakage": 0.08991,
+        "p90_leakage": 0.16632,
+        "ec_mean_leakage": 0.88293,
+        "ec_p90_leakage": 1.10088,
+        "perivasc_mean_leakage": 0.88293,
+        "mean_recruitment": 0.2154,
+        "p90_recruitment": 0.3855,
+        "mean_fibrosis": 0.72159,
+        "p90_fibrosis": 1.1301
+      },
+      "fields_HG_Hypoxia": {
+        "mean_leakage": 0.86565,
+        "p90_leakage": 1.42645,
+        "ec_mean_leakage": 8.05357,
+        "ec_p90_leakage": 9.26134,
+        "perivasc_mean_leakage": 8.05357,
+        "mean_recruitment": 0.44439,
+        "p90_recruitment": 0.64964,
+        "mean_fibrosis": 0.82441,
+        "p90_fibrosis": 1.29764
+      },
+      "fields_4Axis": {
+        "mean_leakage": 1.81533,
+        "p90_leakage": 3.12954,
+        "ec_mean_leakage": 17.32521,
+        "ec_p90_leakage": 19.92234,
+        "perivasc_mean_leakage": 17.32521,
+        "mean_recruitment": 1.73748,
+        "p90_recruitment": 2.73745,
+        "mean_fibrosis": 0.91379,
+        "p90_fibrosis": 1.26342
+      },
+      "counterfactual_rescues": {
+        "baricitinib_1uM": {
+          "delta_Gstar_whole_mM": 0.009,
+          "delta_Gstar_tile_mM": 0.012,
+          "pct_suppression_leakage": 2.43,
+          "pct_suppression_ec_leakage": 2.21,
+          "pct_suppression_recruitment": 18.35,
+          "pct_suppression_fibrosis": 13.7
+        },
+        "anti_vegfa": {
+          "delta_Gstar_whole_mM": 0.002,
+          "delta_Gstar_tile_mM": 0.0032,
+          "pct_suppression_leakage": 67.29,
+          "pct_suppression_ec_leakage": 66.54,
+          "pct_suppression_recruitment": 0.36,
+          "pct_suppression_fibrosis": 0.35
+        },
+        "anti_ccl2": {
+          "delta_Gstar_whole_mM": 0.003,
+          "delta_Gstar_tile_mM": 0.0053,
+          "pct_suppression_leakage": 0.18,
+          "pct_suppression_ec_leakage": 0.18,
+          "pct_suppression_recruitment": 27.88,
+          "pct_suppression_fibrosis": 0.26
+        },
+        "anti_tnfa": {
+          "delta_Gstar_whole_mM": 0.0,
+          "delta_Gstar_tile_mM": 0.0005,
+          "pct_suppression_leakage": 36.81,
+          "pct_suppression_ec_leakage": 37.57,
+          "pct_suppression_recruitment": 51.33,
+          "pct_suppression_fibrosis": 6.41
+        }
+      },
+      "elapsed_s": 33.9
+    },
+    {
+      "organ_bed": "cardiac",
+      "sample_id": "Cardiac_IZ_P3",
+      "donor_id": "Kuppe_P3",
+      "disease_state": "Cardiac_IZ",
+      "spatial_provenance": "REAL_SPATIAL_VISIUM_KUPPE2022",
+      "n_total": 3778,
+      "n_routed": 3451,
+      "n_parenchyma": 327,
+      "barrier_stoichiometry": {
+        "n_ec": 2628,
+        "n_mural_pericyte": 179,
+        "mural_profiled": true,
+        "pericyte_to_ec_ratio": 0.0681,
+        "tj_baseline_sum": 0.9052,
+        "plvap_baseline_mean": 0.0905,
+        "tj_to_fenestration_ratio": 2.8053,
+        "sample_measured_tj_sum": 1.0641,
+        "sample_measured_plvap_mean": 0.2653,
+        "sample_measured_R_TJ_Fen": 2.1621,
+        "ref_tj_inpanel_sum": 0.8805,
+        "sample_tj_reserve_depletion": 0.0,
+        "sample_plvap_excess": 0.1748,
+        "tj_dependency_leak_gain": 1.8687,
+        "pericyte_deficit_leak_gain": 1.4527
+      },
+      "metabolic_o2_demand_gain": 1.154,
+      "zero_drift_5p5_max": 0.0,
+      "Gstar_HG_only_mM": 5.507,
+      "Gstar_HG_Hypoxia_mM": 5.502,
+      "Gstar_4Axis_mM": 5.501,
+      "tile_Gstar_HG_only_mM": 5.5123,
+      "tile_Gstar_HG_Hypoxia_mM": 5.5023,
+      "tile_Gstar_4Axis_mM": 5.5011,
+      "hypoxic_delta_tile_Gstar_mM": -0.01,
+      "shared_core_HG_Hypoxia": {
+        "ec_dS_CCL2": 16.44854,
+        "ec_dS_VCAM1": 0.02836,
+        "ec_dS_ICAM1": 0.83777,
+        "ec_dS_VEGFA": 0.60923,
+        "ec_dS_CXCL10": 0.00283,
+        "ec_dF_NO": -0.42168,
+        "ec_dF_ROS_AGE": 0.03012,
+        "ec_dx_TJ_mean": 0.03363,
+        "ec_paracrine_l2": 2.00468,
+        "macrophage_paracrine_l2": 0.83476
+      },
+      "shared_core_4Axis": {
+        "ec_dS_CCL2": 203.81409,
+        "ec_dS_VCAM1": 2.50374,
+        "ec_dS_ICAM1": 12.85386,
+        "ec_dS_VEGFA": 1.79751,
+        "ec_dS_CXCL10": 5.99118,
+        "ec_dF_NO": -0.56779,
+        "ec_dF_ROS_AGE": 0.09423,
+        "ec_dx_TJ_mean": 0.04503,
+        "ec_paracrine_l2": 2.28175,
+        "macrophage_paracrine_l2": 0.89724
+      },
+      "fields_HG_only": {
+        "mean_leakage": 0.23415,
+        "p90_leakage": 0.35547,
+        "ec_mean_leakage": 1.47291,
+        "ec_p90_leakage": 1.76692,
+        "perivasc_mean_leakage": 1.47291,
+        "mean_recruitment": 0.87248,
+        "p90_recruitment": 1.24782,
+        "mean_fibrosis": 0.33058,
+        "p90_fibrosis": 0.48477
+      },
+      "fields_HG_Hypoxia": {
+        "mean_leakage": 1.28332,
+        "p90_leakage": 1.79983,
+        "ec_mean_leakage": 7.94288,
+        "ec_p90_leakage": 8.87315,
+        "perivasc_mean_leakage": 7.94288,
+        "mean_recruitment": 1.1608,
+        "p90_recruitment": 1.4954,
+        "mean_fibrosis": 0.36468,
+        "p90_fibrosis": 0.5315
+      },
+      "fields_4Axis": {
+        "mean_leakage": 3.14718,
+        "p90_leakage": 4.55385,
+        "ec_mean_leakage": 19.6138,
+        "ec_p90_leakage": 21.78881,
+        "perivasc_mean_leakage": 19.6138,
+        "mean_recruitment": 3.10755,
+        "p90_recruitment": 4.11011,
+        "mean_fibrosis": 0.62423,
+        "p90_fibrosis": 0.86565
+      },
+      "counterfactual_rescues": {
+        "baricitinib_1uM": {
+          "delta_Gstar_whole_mM": 0.008,
+          "delta_Gstar_tile_mM": 0.0099,
+          "pct_suppression_leakage": 1.16,
+          "pct_suppression_ec_leakage": 1.14,
+          "pct_suppression_recruitment": 13.53,
+          "pct_suppression_fibrosis": 37.13
+        },
+        "anti_vegfa": {
+          "delta_Gstar_whole_mM": 0.0,
+          "delta_Gstar_tile_mM": 0.0011,
+          "pct_suppression_leakage": 67.18,
+          "pct_suppression_ec_leakage": 66.91,
+          "pct_suppression_recruitment": 0.05,
+          "pct_suppression_fibrosis": 0.18
+        },
+        "anti_ccl2": {
+          "delta_Gstar_whole_mM": 0.004,
+          "delta_Gstar_tile_mM": 0.0052,
+          "pct_suppression_leakage": 0.06,
+          "pct_suppression_ec_leakage": 0.06,
+          "pct_suppression_recruitment": 28.57,
+          "pct_suppression_fibrosis": 0.03
+        },
+        "anti_tnfa": {
+          "delta_Gstar_whole_mM": 0.0,
+          "delta_Gstar_tile_mM": 0.0004,
+          "pct_suppression_leakage": 43.38,
+          "pct_suppression_ec_leakage": 43.5,
+          "pct_suppression_recruitment": 46.08,
+          "pct_suppression_fibrosis": -1.06
+        }
+      },
+      "elapsed_s": 33.3
+    },
+    {
+      "organ_bed": "cardiac",
+      "sample_id": "Cardiac_FZ_P4",
+      "donor_id": "Kuppe_P4",
+      "disease_state": "Cardiac_FZ",
+      "spatial_provenance": "REAL_SPATIAL_VISIUM_KUPPE2022",
+      "n_total": 4534,
+      "n_routed": 2646,
+      "n_parenchyma": 1888,
+      "barrier_stoichiometry": {
+        "n_ec": 1959,
+        "n_mural_pericyte": 137,
+        "mural_profiled": true,
+        "pericyte_to_ec_ratio": 0.0699,
+        "tj_baseline_sum": 0.9052,
+        "plvap_baseline_mean": 0.0905,
+        "tj_to_fenestration_ratio": 2.8053,
+        "sample_measured_tj_sum": 0.9011,
+        "sample_measured_plvap_mean": 0.035,
+        "sample_measured_R_TJ_Fen": 3.3373,
+        "ref_tj_inpanel_sum": 0.8805,
+        "sample_tj_reserve_depletion": 0.0,
+        "sample_plvap_excess": 0.0,
+        "tj_dependency_leak_gain": 1.8687,
+        "pericyte_deficit_leak_gain": 1.4504
+      },
+      "metabolic_o2_demand_gain": 1.362,
+      "zero_drift_5p5_max": 0.0,
+      "Gstar_HG_only_mM": 5.531,
+      "Gstar_HG_Hypoxia_mM": 5.504,
+      "Gstar_4Axis_mM": 5.502,
+      "tile_Gstar_HG_only_mM": 5.5519,
+      "tile_Gstar_HG_Hypoxia_mM": 5.5145,
+      "tile_Gstar_4Axis_mM": 5.5059,
+      "hypoxic_delta_tile_Gstar_mM": -0.0374,
+      "shared_core_HG_Hypoxia": {
+        "ec_dS_CCL2": 5.00188,
+        "ec_dS_VCAM1": 0.02411,
+        "ec_dS_ICAM1": 0.72917,
+        "ec_dS_VEGFA": 0.56182,
+        "ec_dS_CXCL10": 0.00418,
+        "ec_dF_NO": -0.42165,
+        "ec_dF_ROS_AGE": 0.00649,
+        "ec_dx_TJ_mean": 0.04356,
+        "ec_paracrine_l2": 1.53916,
+        "macrophage_paracrine_l2": 0.66243
+      },
+      "shared_core_4Axis": {
+        "ec_dS_CCL2": 77.24962,
+        "ec_dS_VCAM1": 2.88873,
+        "ec_dS_ICAM1": 13.42914,
+        "ec_dS_VEGFA": 1.51474,
+        "ec_dS_CXCL10": 6.87266,
+        "ec_dF_NO": -0.6049,
+        "ec_dF_ROS_AGE": 0.06781,
+        "ec_dx_TJ_mean": 0.06469,
+        "ec_paracrine_l2": 2.27762,
+        "macrophage_paracrine_l2": 0.8355
+      },
+      "fields_HG_only": {
+        "mean_leakage": 0.10426,
+        "p90_leakage": 0.24853,
+        "ec_mean_leakage": 1.0658,
+        "ec_p90_leakage": 1.31196,
+        "perivasc_mean_leakage": 1.0658,
+        "mean_recruitment": 0.3162,
+        "p90_recruitment": 0.61817,
+        "mean_fibrosis": 0.85988,
+        "p90_fibrosis": 1.59584
+      },
+      "fields_HG_Hypoxia": {
+        "mean_leakage": 0.85634,
+        "p90_leakage": 1.79011,
+        "ec_mean_leakage": 8.26976,
+        "ec_p90_leakage": 9.74058,
+        "perivasc_mean_leakage": 8.26976,
+        "mean_recruitment": 0.67016,
+        "p90_recruitment": 0.92514,
+        "mean_fibrosis": 1.08085,
+        "p90_fibrosis": 2.06337
+      },
+      "fields_4Axis": {
+        "mean_leakage": 2.00113,
+        "p90_leakage": 4.3621,
+        "ec_mean_leakage": 19.62745,
+        "ec_p90_leakage": 22.31866,
+        "perivasc_mean_leakage": 19.62745,
+        "mean_recruitment": 2.40935,
+        "p90_recruitment": 3.49574,
+        "mean_fibrosis": 0.79692,
+        "p90_fibrosis": 1.21797
+      },
+      "counterfactual_rescues": {
+        "baricitinib_1uM": {
+          "delta_Gstar_whole_mM": 0.015,
+          "delta_Gstar_tile_mM": 0.0303,
+          "pct_suppression_leakage": 0.93,
+          "pct_suppression_ec_leakage": 1.04,
+          "pct_suppression_recruitment": 14.35,
+          "pct_suppression_fibrosis": 10.57
+        },
+        "anti_vegfa": {
+          "delta_Gstar_whole_mM": 0.002,
+          "delta_Gstar_tile_mM": 0.0027,
+          "pct_suppression_leakage": 69.09,
+          "pct_suppression_ec_leakage": 67.85,
+          "pct_suppression_recruitment": 0.25,
+          "pct_suppression_fibrosis": 0.38
+        },
+        "anti_ccl2": {
+          "delta_Gstar_whole_mM": 0.007,
+          "delta_Gstar_tile_mM": 0.0175,
+          "pct_suppression_leakage": 0.18,
+          "pct_suppression_ec_leakage": 0.19,
+          "pct_suppression_recruitment": 23.59,
+          "pct_suppression_fibrosis": 0.53
+        },
+        "anti_tnfa": {
+          "delta_Gstar_whole_mM": 0.001,
+          "delta_Gstar_tile_mM": 0.0029,
+          "pct_suppression_leakage": 42.64,
+          "pct_suppression_ec_leakage": 42.55,
+          "pct_suppression_recruitment": 53.94,
+          "pct_suppression_fibrosis": -24.68
+        }
+      },
+      "elapsed_s": 26.4
+    },
+    {
+      "organ_bed": "cardiac",
+      "sample_id": "Cardiac_FZ_P5",
+      "donor_id": "Kuppe_P5",
+      "disease_state": "Cardiac_FZ",
+      "spatial_provenance": "REAL_SPATIAL_VISIUM_KUPPE2022",
+      "n_total": 3086,
+      "n_routed": 1994,
+      "n_parenchyma": 1092,
+      "barrier_stoichiometry": {
+        "n_ec": 1618,
+        "n_mural_pericyte": 311,
+        "mural_profiled": true,
+        "pericyte_to_ec_ratio": 0.1922,
+        "tj_baseline_sum": 0.9052,
+        "plvap_baseline_mean": 0.0905,
+        "tj_to_fenestration_ratio": 2.8053,
+        "sample_measured_tj_sum": 0.9494,
+        "sample_measured_plvap_mean": 0.2945,
+        "sample_measured_R_TJ_Fen": 1.8353,
+        "ref_tj_inpanel_sum": 0.8805,
+        "sample_tj_reserve_depletion": 0.0,
+        "sample_plvap_excess": 0.204,
+        "tj_dependency_leak_gain": 1.8687,
+        "pericyte_deficit_leak_gain": 1.3176
+      },
+      "metabolic_o2_demand_gain": 1.4098,
+      "zero_drift_5p5_max": 0.0,
+      "Gstar_HG_only_mM": 5.58,
+      "Gstar_HG_Hypoxia_mM": 5.526,
+      "Gstar_4Axis_mM": 5.507,
+      "tile_Gstar_HG_only_mM": 5.6714,
+      "tile_Gstar_HG_Hypoxia_mM": 5.605,
+      "tile_Gstar_4Axis_mM": 5.5773,
+      "hypoxic_delta_tile_Gstar_mM": -0.0664,
+      "shared_core_HG_Hypoxia": {
+        "ec_dS_CCL2": 2.27036,
+        "ec_dS_VCAM1": 0.01938,
+        "ec_dS_ICAM1": 0.52349,
+        "ec_dS_VEGFA": 0.45163,
+        "ec_dS_CXCL10": 0.0,
+        "ec_dF_NO": -0.43007,
+        "ec_dF_ROS_AGE": 0.01822,
+        "ec_dx_TJ_mean": 0.04808,
+        "ec_paracrine_l2": 1.52697,
+        "macrophage_paracrine_l2": 0.63541
+      },
+      "shared_core_4Axis": {
+        "ec_dS_CCL2": 38.9271,
+        "ec_dS_VCAM1": 2.57455,
+        "ec_dS_ICAM1": 10.29865,
+        "ec_dS_VEGFA": 1.19779,
+        "ec_dS_CXCL10": 5.95705,
+        "ec_dF_NO": -0.64274,
+        "ec_dF_ROS_AGE": 0.08045,
+        "ec_dx_TJ_mean": 0.06147,
+        "ec_paracrine_l2": 2.37717,
+        "macrophage_paracrine_l2": 0.9568
+      },
+      "fields_HG_only": {
+        "mean_leakage": 0.0999,
+        "p90_leakage": 0.17067,
+        "ec_mean_leakage": 0.85295,
+        "ec_p90_leakage": 1.10172,
+        "perivasc_mean_leakage": 0.85295,
+        "mean_recruitment": 0.19682,
+        "p90_recruitment": 0.32264,
+        "mean_fibrosis": 0.35292,
+        "p90_fibrosis": 0.5173
+      },
+      "fields_HG_Hypoxia": {
+        "mean_leakage": 0.93789,
+        "p90_leakage": 1.42936,
+        "ec_mean_leakage": 7.68205,
+        "ec_p90_leakage": 9.28963,
+        "perivasc_mean_leakage": 7.68205,
+        "mean_recruitment": 0.41654,
+        "p90_recruitment": 0.57143,
+        "mean_fibrosis": 0.43722,
+        "p90_fibrosis": 0.64383
+      },
+      "fields_4Axis": {
+        "mean_leakage": 2.17041,
+        "p90_leakage": 3.37845,
+        "ec_mean_leakage": 17.95177,
+        "ec_p90_leakage": 21.44105,
+        "perivasc_mean_leakage": 17.95177,
+        "mean_recruitment": 2.19441,
+        "p90_recruitment": 2.94634,
+        "mean_fibrosis": 0.52493,
+        "p90_fibrosis": 0.68049
+      },
+      "counterfactual_rescues": {
+        "baricitinib_1uM": {
+          "delta_Gstar_whole_mM": 0.047,
+          "delta_Gstar_tile_mM": 0.0619,
+          "pct_suppression_leakage": 0.62,
+          "pct_suppression_ec_leakage": 0.76,
+          "pct_suppression_recruitment": 16.33,
+          "pct_suppression_fibrosis": 24.12
+        },
+        "anti_vegfa": {
+          "delta_Gstar_whole_mM": 0.003,
+          "delta_Gstar_tile_mM": 0.0062,
+          "pct_suppression_leakage": 69.52,
+          "pct_suppression_ec_leakage": 68.51,
+          "pct_suppression_recruitment": 0.49,
+          "pct_suppression_fibrosis": 0.99
+        },
+        "anti_ccl2": {
+          "delta_Gstar_whole_mM": 0.03,
+          "delta_Gstar_tile_mM": 0.0396,
+          "pct_suppression_leakage": 0.21,
+          "pct_suppression_ec_leakage": 0.22,
+          "pct_suppression_recruitment": 27.59,
+          "pct_suppression_fibrosis": 1.52
+        },
+        "anti_tnfa": {
+          "delta_Gstar_whole_mM": 0.005,
+          "delta_Gstar_tile_mM": 0.0079,
+          "pct_suppression_leakage": 42.49,
+          "pct_suppression_ec_leakage": 42.27,
+          "pct_suppression_recruitment": 59.27,
+          "pct_suppression_fibrosis": -3.03
+        }
+      },
+      "elapsed_s": 22.2
+    },
+    {
+      "organ_bed": "retinal",
+      "sample_id": "Retinal_Healthy_donor_2",
+      "donor_id": "donor_2",
+      "disease_state": "Healthy_BRB",
+      "spatial_provenance": "REAL_HUMAN_DR_SCRNA_ANATOMICAL_BRB_TOPOLOGY",
+      "n_total": 1435,
+      "n_routed": 35,
+      "n_parenchyma": 1400,
+      "barrier_stoichiometry": {
+        "n_ec": 24,
+        "n_mural_pericyte": 0,
+        "mural_profiled": false,
+        "pericyte_to_ec_ratio": 0.9,
+        "tj_baseline_sum": 4.5309,
+        "plvap_baseline_mean": 0.0222,
+        "tj_to_fenestration_ratio": 16.8292,
+        "sample_measured_tj_sum": 4.2979,
+        "sample_measured_plvap_mean": 0.0,
+        "sample_measured_R_TJ_Fen": 17.3917,
+        "ref_tj_inpanel_sum": 3.7677,
+        "sample_tj_reserve_depletion": 0.0487,
+        "sample_plvap_excess": 0.0,
+        "tj_dependency_leak_gain": 2.8725,
+        "pericyte_deficit_leak_gain": 1.042
+      },
+      "metabolic_o2_demand_gain": 1.0675,
+      "zero_drift_5p5_max": 0.0,
+      "Gstar_HG_only_mM": 12.5,
+      "Gstar_HG_Hypoxia_mM": 12.5,
+      "Gstar_4Axis_mM": 12.5,
+      "tile_Gstar_HG_only_mM": 12.5,
+      "tile_Gstar_HG_Hypoxia_mM": 12.5,
+      "tile_Gstar_4Axis_mM": 12.5,
+      "hypoxic_delta_tile_Gstar_mM": 0.0,
+      "shared_core_HG_Hypoxia": {
+        "ec_dS_CCL2": 1.08509,
+        "ec_dS_VCAM1": 0.0,
+        "ec_dS_ICAM1": 0.35204,
+        "ec_dS_VEGFA": 0.47479,
+        "ec_dS_CXCL10": 0.0,
+        "ec_dF_NO": -0.28763,
+        "ec_dF_ROS_AGE": 0.02218,
+        "ec_dx_TJ_mean": 0.03071,
+        "ec_paracrine_l2": 0.71292,
+        "macrophage_paracrine_l2": 0.1602
+      },
+      "shared_core_4Axis": {
+        "ec_dS_CCL2": 18.65696,
+        "ec_dS_VCAM1": 2.34949,
+        "ec_dS_ICAM1": 10.23339,
+        "ec_dS_VEGFA": 1.62976,
+        "ec_dS_CXCL10": 5.91906,
+        "ec_dF_NO": -0.4264,
+        "ec_dF_ROS_AGE": 0.10732,
+        "ec_dx_TJ_mean": 0.03612,
+        "ec_paracrine_l2": 1.0684,
+        "macrophage_paracrine_l2": 0.37959
+      },
+      "fields_HG_only": {
+        "mean_leakage": 0.00613,
+        "p90_leakage": 0.02161,
+        "ec_mean_leakage": 0.75811,
+        "ec_p90_leakage": 1.05587,
+        "perivasc_mean_leakage": 0.32412,
+        "mean_recruitment": 0.00832,
+        "p90_recruitment": 0.02595,
+        "mean_fibrosis": 0.02565,
+        "p90_fibrosis": 0.04487
+      },
+      "fields_HG_Hypoxia": {
+        "mean_leakage": 0.17367,
+        "p90_leakage": 0.28939,
+        "ec_mean_leakage": 6.09979,
+        "ec_p90_leakage": 7.93638,
+        "perivasc_mean_leakage": 2.71815,
+        "mean_recruitment": 0.01854,
+        "p90_recruitment": 0.06476,
+        "mean_fibrosis": 0.0389,
+        "p90_fibrosis": 0.05958
+      },
+      "fields_4Axis": {
+        "mean_leakage": 0.44434,
+        "p90_leakage": 0.83427,
+        "ec_mean_leakage": 18.80257,
+        "ec_p90_leakage": 24.86014,
+        "perivasc_mean_leakage": 8.36612,
+        "mean_recruitment": 0.10443,
+        "p90_recruitment": 0.35958,
+        "mean_fibrosis": 0.0854,
+        "p90_fibrosis": 0.13562
+      },
+      "counterfactual_rescues": {
+        "baricitinib_1uM": {
+          "delta_Gstar_whole_mM": 0.0,
+          "delta_Gstar_tile_mM": 0.0,
+          "pct_suppression_leakage": -2.44,
+          "pct_suppression_ec_leakage": 1.8,
+          "pct_suppression_recruitment": 19.37,
+          "pct_suppression_fibrosis": 49.54
+        },
+        "anti_vegfa": {
+          "delta_Gstar_whole_mM": 0.0,
+          "delta_Gstar_tile_mM": 0.0,
+          "pct_suppression_leakage": 89.56,
+          "pct_suppression_ec_leakage": 69.6,
+          "pct_suppression_recruitment": 4.95,
+          "pct_suppression_fibrosis": 3.27
+        },
+        "anti_ccl2": {
+          "delta_Gstar_whole_mM": 0.0,
+          "delta_Gstar_tile_mM": 0.0,
+          "pct_suppression_leakage": 0.0,
+          "pct_suppression_ec_leakage": 0.01,
+          "pct_suppression_recruitment": 21.8,
+          "pct_suppression_fibrosis": 0.11
+        },
+        "anti_tnfa": {
+          "delta_Gstar_whole_mM": 0.0,
+          "delta_Gstar_tile_mM": 0.0,
+          "pct_suppression_leakage": 58.09,
+          "pct_suppression_ec_leakage": 48.62,
+          "pct_suppression_recruitment": 58.52,
+          "pct_suppression_fibrosis": -5.07
+        }
+      },
+      "elapsed_s": 5.9
+    },
+    {
+      "organ_bed": "retinal",
+      "sample_id": "Retinal_Healthy_donor_3",
+      "donor_id": "donor_3",
+      "disease_state": "Healthy_BRB",
+      "spatial_provenance": "REAL_HUMAN_DR_SCRNA_ANATOMICAL_BRB_TOPOLOGY",
+      "n_total": 1490,
+      "n_routed": 90,
+      "n_parenchyma": 1400,
+      "barrier_stoichiometry": {
+        "n_ec": 58,
+        "n_mural_pericyte": 0,
+        "mural_profiled": false,
+        "pericyte_to_ec_ratio": 0.9,
+        "tj_baseline_sum": 4.5309,
+        "plvap_baseline_mean": 0.0222,
+        "tj_to_fenestration_ratio": 16.8292,
+        "sample_measured_tj_sum": 3.832,
+        "sample_measured_plvap_mean": 0.0107,
+        "sample_measured_R_TJ_Fen": 14.8929,
+        "ref_tj_inpanel_sum": 3.7677,
+        "sample_tj_reserve_depletion": 0.1462,
+        "sample_plvap_excess": 0.0,
+        "tj_dependency_leak_gain": 2.8725,
+        "pericyte_deficit_leak_gain": 1.042
+      },
+      "metabolic_o2_demand_gain": 1.0329,
+      "zero_drift_5p5_max": 0.0,
+      "Gstar_HG_only_mM": 12.5,
+      "Gstar_HG_Hypoxia_mM": 12.5,
+      "Gstar_4Axis_mM": 12.5,
+      "tile_Gstar_HG_only_mM": 12.4879,
+      "tile_Gstar_HG_Hypoxia_mM": 12.406,
+      "tile_Gstar_4Axis_mM": 12.3355,
+      "hypoxic_delta_tile_Gstar_mM": -0.0819,
+      "shared_core_HG_Hypoxia": {
+        "ec_dS_CCL2": 0.83561,
+        "ec_dS_VCAM1": 0.00534,
+        "ec_dS_ICAM1": 0.57677,
+        "ec_dS_VEGFA": 0.15686,
+        "ec_dS_CXCL10": 0.0,
+        "ec_dF_NO": -0.27424,
+        "ec_dF_ROS_AGE": 0.02176,
+        "ec_dx_TJ_mean": 0.03062,
+        "ec_paracrine_l2": 0.54565,
+        "macrophage_paracrine_l2": 0.19502
+      },
+      "shared_core_4Axis": {
+        "ec_dS_CCL2": 18.4019,
+        "ec_dS_VCAM1": 2.37773,
+        "ec_dS_ICAM1": 17.54016,
+        "ec_dS_VEGFA": 0.53119,
+        "ec_dS_CXCL10": 5.92524,
+        "ec_dF_NO": -0.45294,
+        "ec_dF_ROS_AGE": 0.10644,
+        "ec_dx_TJ_mean": 0.03838,
+        "ec_paracrine_l2": 1.34572,
+        "macrophage_paracrine_l2": 0.48092
+      },
+      "fields_HG_only": {
+        "mean_leakage": 0.01549,
+        "p90_leakage": 0.05504,
+        "ec_mean_leakage": 0.80086,
+        "ec_p90_leakage": 1.08085,
+        "perivasc_mean_leakage": 0.36816,
+        "mean_recruitment": 0.02988,
+        "p90_recruitment": 0.08396,
+        "mean_fibrosis": 0.01403,
+        "p90_fibrosis": 0.04204
+      },
+      "fields_HG_Hypoxia": {
+        "mean_leakage": 0.24071,
+        "p90_leakage": 0.55011,
+        "ec_mean_leakage": 5.96627,
+        "ec_p90_leakage": 7.42163,
+        "perivasc_mean_leakage": 2.84711,
+        "mean_recruitment": 0.12836,
+        "p90_recruitment": 0.23851,
+        "mean_fibrosis": 0.01627,
+        "p90_fibrosis": 0.04862
+      },
+      "fields_4Axis": {
+        "mean_leakage": 0.66705,
+        "p90_leakage": 1.67536,
+        "ec_mean_leakage": 19.02228,
+        "ec_p90_leakage": 23.64996,
+        "perivasc_mean_leakage": 9.06814,
+        "mean_recruitment": 1.1742,
+        "p90_recruitment": 1.93908,
+        "mean_fibrosis": 0.06654,
+        "p90_fibrosis": 0.13607
+      },
+      "counterfactual_rescues": {
+        "baricitinib_1uM": {
+          "delta_Gstar_whole_mM": 0.0,
+          "delta_Gstar_tile_mM": 0.1645,
+          "pct_suppression_leakage": -0.63,
+          "pct_suppression_ec_leakage": 2.58,
+          "pct_suppression_recruitment": 14.53,
+          "pct_suppression_fibrosis": 67.19
+        },
+        "anti_vegfa": {
+          "delta_Gstar_whole_mM": 0.0,
+          "delta_Gstar_tile_mM": 0.0211,
+          "pct_suppression_leakage": 81.82,
+          "pct_suppression_ec_leakage": 67.48,
+          "pct_suppression_recruitment": 2.76,
+          "pct_suppression_fibrosis": 1.07
+        },
+        "anti_ccl2": {
+          "delta_Gstar_whole_mM": 0.0,
+          "delta_Gstar_tile_mM": 0.1645,
+          "pct_suppression_leakage": 0.37,
+          "pct_suppression_ec_leakage": 0.87,
+          "pct_suppression_recruitment": 45.89,
+          "pct_suppression_fibrosis": 0.38
+        },
+        "anti_tnfa": {
+          "delta_Gstar_whole_mM": 0.0,
+          "delta_Gstar_tile_mM": 0.0325,
+          "pct_suppression_leakage": 55.55,
+          "pct_suppression_ec_leakage": 49.23,
+          "pct_suppression_recruitment": 71.95,
+          "pct_suppression_fibrosis": -4.1
+        }
+      },
+      "elapsed_s": 6.2
+    },
+    {
+      "organ_bed": "retinal",
+      "sample_id": "Retinal_Healthy_Hu0355",
+      "donor_id": "Hu0355",
+      "disease_state": "Healthy_BRB",
+      "spatial_provenance": "REAL_HUMAN_DR_SCRNA_ANATOMICAL_BRB_TOPOLOGY",
+      "n_total": 1829,
+      "n_routed": 429,
+      "n_parenchyma": 1400,
+      "barrier_stoichiometry": {
+        "n_ec": 102,
+        "n_mural_pericyte": 95,
+        "mural_profiled": true,
+        "pericyte_to_ec_ratio": 0.9314,
+        "tj_baseline_sum": 4.5309,
+        "plvap_baseline_mean": 0.0222,
+        "tj_to_fenestration_ratio": 16.8292,
+        "sample_measured_tj_sum": 4.1287,
+        "sample_measured_plvap_mean": 0.0125,
+        "sample_measured_R_TJ_Fen": 15.9198,
+        "ref_tj_inpanel_sum": 3.7677,
+        "sample_tj_reserve_depletion": 0.0841,
+        "sample_plvap_excess": 0.0,
+        "tj_dependency_leak_gain": 2.8725,
+        "pericyte_deficit_leak_gain": 1.0384
+      },
+      "metabolic_o2_demand_gain": 1.0044,
+      "zero_drift_5p5_max": 0.0,
+      "Gstar_HG_only_mM": 6.845,
+      "Gstar_HG_Hypoxia_mM": 6.457,
+      "Gstar_4Axis_mM": 5.97,
+      "tile_Gstar_HG_only_mM": 7.7707,
+      "tile_Gstar_HG_Hypoxia_mM": 6.9971,
+      "tile_Gstar_4Axis_mM": 6.3161,
+      "hypoxic_delta_tile_Gstar_mM": -0.7736,
+      "shared_core_HG_Hypoxia": {
+        "ec_dS_CCL2": 1.50151,
+        "ec_dS_VCAM1": 0.01738,
+        "ec_dS_ICAM1": 0.43464,
+        "ec_dS_VEGFA": 0.1613,
+        "ec_dS_CXCL10": 0.02199,
+        "ec_dF_NO": -0.3226,
+        "ec_dF_ROS_AGE": 0.01001,
+        "ec_dx_TJ_mean": 0.0238,
+        "ec_paracrine_l2": 1.2924,
+        "macrophage_paracrine_l2": 0.29412
+      },
+      "shared_core_4Axis": {
+        "ec_dS_CCL2": 25.39478,
+        "ec_dS_VCAM1": 5.71959,
+        "ec_dS_ICAM1": 8.95567,
+        "ec_dS_VEGFA": 0.56752,
+        "ec_dS_CXCL10": 35.16326,
+        "ec_dF_NO": -0.50574,
+        "ec_dF_ROS_AGE": 0.0763,
+        "ec_dx_TJ_mean": 0.00492,
+        "ec_paracrine_l2": 1.96297,
+        "macrophage_paracrine_l2": 0.59568
+      },
+      "fields_HG_only": {
+        "mean_leakage": 0.30016,
+        "p90_leakage": 0.57096,
+        "ec_mean_leakage": 3.2813,
+        "ec_p90_leakage": 4.32511,
+        "perivasc_mean_leakage": 1.52721,
+        "mean_recruitment": 0.13672,
+        "p90_recruitment": 0.29167,
+        "mean_fibrosis": 0.1216,
+        "p90_fibrosis": 0.23814
+      },
+      "fields_HG_Hypoxia": {
+        "mean_leakage": 0.70973,
+        "p90_leakage": 1.36111,
+        "ec_mean_leakage": 8.57254,
+        "ec_p90_leakage": 10.49748,
+        "perivasc_mean_leakage": 3.86628,
+        "mean_recruitment": 0.3252,
+        "p90_recruitment": 0.55369,
+        "mean_fibrosis": 0.15143,
+        "p90_fibrosis": 0.28461
+      },
+      "fields_4Axis": {
+        "mean_leakage": 1.45537,
+        "p90_leakage": 3.05305,
+        "ec_mean_leakage": 21.20613,
+        "ec_p90_leakage": 25.2275,
+        "perivasc_mean_leakage": 9.31398,
+        "mean_recruitment": 2.00499,
+        "p90_recruitment": 3.3012,
+        "mean_fibrosis": 0.27443,
+        "p90_fibrosis": 0.46415
+      },
+      "counterfactual_rescues": {
+        "baricitinib_1uM": {
+          "delta_Gstar_whole_mM": 1.646,
+          "delta_Gstar_tile_mM": 2.5877,
+          "pct_suppression_leakage": 2.4,
+          "pct_suppression_ec_leakage": 3.64,
+          "pct_suppression_recruitment": 15.73,
+          "pct_suppression_fibrosis": 42.83
+        },
+        "anti_vegfa": {
+          "delta_Gstar_whole_mM": 0.376,
+          "delta_Gstar_tile_mM": 0.7668,
+          "pct_suppression_leakage": 84.76,
+          "pct_suppression_ec_leakage": 71.82,
+          "pct_suppression_recruitment": 2.06,
+          "pct_suppression_fibrosis": 6.02
+        },
+        "anti_ccl2": {
+          "delta_Gstar_whole_mM": 0.584,
+          "delta_Gstar_tile_mM": 0.7537,
+          "pct_suppression_leakage": 3.4,
+          "pct_suppression_ec_leakage": 1.91,
+          "pct_suppression_recruitment": 45.85,
+          "pct_suppression_fibrosis": 7.13
+        },
+        "anti_tnfa": {
+          "delta_Gstar_whole_mM": 0.333,
+          "delta_Gstar_tile_mM": 0.5104,
+          "pct_suppression_leakage": 41.85,
+          "pct_suppression_ec_leakage": 41.5,
+          "pct_suppression_recruitment": 62.05,
+          "pct_suppression_fibrosis": -4.03
+        }
+      },
+      "elapsed_s": 10.4
+    },
+    {
+      "organ_bed": "retinal",
+      "sample_id": "Retinal_PDR_GSM5049905",
+      "donor_id": "PDR_GSM5049905",
+      "disease_state": "Human_PDR",
+      "spatial_provenance": "REAL_HUMAN_DR_SCRNA_ANATOMICAL_BRB_TOPOLOGY",
+      "n_total": 839,
+      "n_routed": 675,
+      "n_parenchyma": 164,
+      "barrier_stoichiometry": {
+        "n_ec": 58,
+        "n_mural_pericyte": 31,
+        "mural_profiled": true,
+        "pericyte_to_ec_ratio": 0.5345,
+        "tj_baseline_sum": 4.5309,
+        "plvap_baseline_mean": 0.0222,
+        "tj_to_fenestration_ratio": 16.8292,
+        "sample_measured_tj_sum": 0.923,
+        "sample_measured_plvap_mean": 0.234,
+        "sample_measured_R_TJ_Fen": 2.0105,
+        "ref_tj_inpanel_sum": 3.7677,
+        "sample_tj_reserve_depletion": 0.7546,
+        "sample_plvap_excess": 0.2118,
+        "tj_dependency_leak_gain": 2.8725,
+        "pericyte_deficit_leak_gain": 1.1194
+      },
+      "metabolic_o2_demand_gain": 1.0463,
+      "zero_drift_5p5_max": 0.0,
+      "Gstar_HG_only_mM": 5.724,
+      "Gstar_HG_Hypoxia_mM": 5.566,
+      "Gstar_4Axis_mM": 5.54,
+      "tile_Gstar_HG_only_mM": 7.2245,
+      "tile_Gstar_HG_Hypoxia_mM": 7.0232,
+      "tile_Gstar_4Axis_mM": 6.8708,
+      "hypoxic_delta_tile_Gstar_mM": -0.2013,
+      "shared_core_HG_Hypoxia": {
+        "ec_dS_CCL2": 3.97457,
+        "ec_dS_VCAM1": 0.00971,
+        "ec_dS_ICAM1": 0.52345,
+        "ec_dS_VEGFA": 0.50636,
+        "ec_dS_CXCL10": 0.0038,
+        "ec_dF_NO": -0.34639,
+        "ec_dF_ROS_AGE": 0.03381,
+        "ec_dx_TJ_mean": 0.03516,
+        "ec_paracrine_l2": 1.03244,
+        "macrophage_paracrine_l2": 0.44179
+      },
+      "shared_core_4Axis": {
+        "ec_dS_CCL2": 62.20218,
+        "ec_dS_VCAM1": 2.5518,
+        "ec_dS_ICAM1": 10.74908,
+        "ec_dS_VEGFA": 1.50896,
+        "ec_dS_CXCL10": 7.53217,
+        "ec_dF_NO": -0.49214,
+        "ec_dF_ROS_AGE": 0.08901,
+        "ec_dx_TJ_mean": 0.05213,
+        "ec_paracrine_l2": 1.35246,
+        "macrophage_paracrine_l2": 0.56292
+      },
+      "fields_HG_only": {
+        "mean_leakage": 0.06967,
+        "p90_leakage": 0.19203,
+        "ec_mean_leakage": 1.73905,
+        "ec_p90_leakage": 2.5773,
+        "perivasc_mean_leakage": 0.76068,
+        "mean_recruitment": 0.15239,
+        "p90_recruitment": 0.34825,
+        "mean_fibrosis": 0.40678,
+        "p90_fibrosis": 0.85055
+      },
+      "fields_HG_Hypoxia": {
+        "mean_leakage": 0.57888,
+        "p90_leakage": 1.42967,
+        "ec_mean_leakage": 12.38004,
+        "ec_p90_leakage": 14.24098,
+        "perivasc_mean_leakage": 5.51024,
+        "mean_recruitment": 0.62031,
+        "p90_recruitment": 1.18805,
+        "mean_fibrosis": 0.45032,
+        "p90_fibrosis": 0.94867
+      },
+      "fields_4Axis": {
+        "mean_leakage": 1.12636,
+        "p90_leakage": 3.00726,
+        "ec_mean_leakage": 28.81036,
+        "ec_p90_leakage": 34.11474,
+        "perivasc_mean_leakage": 12.61211,
+        "mean_recruitment": 1.17577,
+        "p90_recruitment": 2.19353,
+        "mean_fibrosis": 0.53167,
+        "p90_fibrosis": 0.96278
+      },
+      "counterfactual_rescues": {
+        "baricitinib_1uM": {
+          "delta_Gstar_whole_mM": 0.088,
+          "delta_Gstar_tile_mM": 0.2716,
+          "pct_suppression_leakage": 5.41,
+          "pct_suppression_ec_leakage": 4.35,
+          "pct_suppression_recruitment": 13.72,
+          "pct_suppression_fibrosis": 30.53
+        },
+        "anti_vegfa": {
+          "delta_Gstar_whole_mM": 0.056,
+          "delta_Gstar_tile_mM": 0.2919,
+          "pct_suppression_leakage": 69.02,
+          "pct_suppression_ec_leakage": 64.24,
+          "pct_suppression_recruitment": 0.74,
+          "pct_suppression_fibrosis": 1.27
+        },
+        "anti_ccl2": {
+          "delta_Gstar_whole_mM": 0.026,
+          "delta_Gstar_tile_mM": 0.0452,
+          "pct_suppression_leakage": 0.31,
+          "pct_suppression_ec_leakage": 0.34,
+          "pct_suppression_recruitment": 23.26,
+          "pct_suppression_fibrosis": 0.71
+        },
+        "anti_tnfa": {
+          "delta_Gstar_whole_mM": 0.011,
+          "delta_Gstar_tile_mM": 0.0448,
+          "pct_suppression_leakage": 30.8,
+          "pct_suppression_ec_leakage": 36.31,
+          "pct_suppression_recruitment": 30.36,
+          "pct_suppression_fibrosis": -1.93
+        }
+      },
+      "elapsed_s": 10.9
+    },
+    {
+      "organ_bed": "retinal",
+      "sample_id": "Retinal_PDR_GSM5049906",
+      "donor_id": "PDR_GSM5049906",
+      "disease_state": "Human_PDR",
+      "spatial_provenance": "REAL_HUMAN_DR_SCRNA_ANATOMICAL_BRB_TOPOLOGY",
+      "n_total": 827,
+      "n_routed": 647,
+      "n_parenchyma": 180,
+      "barrier_stoichiometry": {
+        "n_ec": 48,
+        "n_mural_pericyte": 33,
+        "mural_profiled": true,
+        "pericyte_to_ec_ratio": 0.6875,
+        "tj_baseline_sum": 4.5309,
+        "plvap_baseline_mean": 0.0222,
+        "tj_to_fenestration_ratio": 16.8292,
+        "sample_measured_tj_sum": 0.8897,
+        "sample_measured_plvap_mean": 0.1451,
+        "sample_measured_R_TJ_Fen": 2.3783,
+        "ref_tj_inpanel_sum": 3.7677,
+        "sample_tj_reserve_depletion": 0.7616,
+        "sample_plvap_excess": 0.1229,
+        "tj_dependency_leak_gain": 2.8725,
+        "pericyte_deficit_leak_gain": 1.0771
+      },
+      "metabolic_o2_demand_gain": 1.036,
+      "zero_drift_5p5_max": 0.0,
+      "Gstar_HG_only_mM": 5.865,
+      "Gstar_HG_Hypoxia_mM": 5.638,
+      "Gstar_4Axis_mM": 5.578,
+      "tile_Gstar_HG_only_mM": 7.7693,
+      "tile_Gstar_HG_Hypoxia_mM": 7.3648,
+      "tile_Gstar_4Axis_mM": 7.1082,
+      "hypoxic_delta_tile_Gstar_mM": -0.4045,
+      "shared_core_HG_Hypoxia": {
+        "ec_dS_CCL2": 2.41718,
+        "ec_dS_VCAM1": 0.01008,
+        "ec_dS_ICAM1": 0.95984,
+        "ec_dS_VEGFA": 0.21883,
+        "ec_dS_CXCL10": 0.0,
+        "ec_dF_NO": -0.33365,
+        "ec_dF_ROS_AGE": 0.03124,
+        "ec_dx_TJ_mean": 0.03773,
+        "ec_paracrine_l2": 0.88083,
+        "macrophage_paracrine_l2": 0.3984
+      },
+      "shared_core_4Axis": {
+        "ec_dS_CCL2": 45.99666,
+        "ec_dS_VCAM1": 3.03292,
+        "ec_dS_ICAM1": 20.92494,
+        "ec_dS_VEGFA": 0.65119,
+        "ec_dS_CXCL10": 5.94051,
+        "ec_dF_NO": -0.48043,
+        "ec_dF_ROS_AGE": 0.09948,
+        "ec_dx_TJ_mean": 0.05904,
+        "ec_paracrine_l2": 1.19474,
+        "macrophage_paracrine_l2": 0.53263
+      },
+      "fields_HG_only": {
+        "mean_leakage": 0.06514,
+        "p90_leakage": 0.15879,
+        "ec_mean_leakage": 1.8951,
+        "ec_p90_leakage": 3.76562,
+        "perivasc_mean_leakage": 0.89049,
+        "mean_recruitment": 0.11459,
+        "p90_recruitment": 0.25965,
+        "mean_fibrosis": 0.17875,
+        "p90_fibrosis": 0.40722
+      },
+      "fields_HG_Hypoxia": {
+        "mean_leakage": 0.4685,
+        "p90_leakage": 1.14246,
+        "ec_mean_leakage": 11.41355,
+        "ec_p90_leakage": 14.72141,
+        "perivasc_mean_leakage": 5.35744,
+        "mean_recruitment": 0.47721,
+        "p90_recruitment": 0.9168,
+        "mean_fibrosis": 0.21826,
+        "p90_fibrosis": 0.48788
+      },
+      "fields_4Axis": {
+        "mean_leakage": 0.85942,
+        "p90_leakage": 2.36029,
+        "ec_mean_leakage": 26.45833,
+        "ec_p90_leakage": 33.73524,
+        "perivasc_mean_leakage": 12.21818,
+        "mean_recruitment": 1.06713,
+        "p90_recruitment": 2.04706,
+        "mean_fibrosis": 0.30564,
+        "p90_fibrosis": 0.62977
+      },
+      "counterfactual_rescues": {
+        "baricitinib_1uM": {
+          "delta_Gstar_whole_mM": 0.139,
+          "delta_Gstar_tile_mM": 0.6321,
+          "pct_suppression_leakage": 6.11,
+          "pct_suppression_ec_leakage": 4.72,
+          "pct_suppression_recruitment": 11.76,
+          "pct_suppression_fibrosis": 31.88
+        },
+        "anti_vegfa": {
+          "delta_Gstar_whole_mM": 0.11,
+          "delta_Gstar_tile_mM": 0.7119,
+          "pct_suppression_leakage": 71.26,
+          "pct_suppression_ec_leakage": 64.26,
+          "pct_suppression_recruitment": 0.53,
+          "pct_suppression_fibrosis": 1.48
+        },
+        "anti_ccl2": {
+          "delta_Gstar_whole_mM": 0.047,
+          "delta_Gstar_tile_mM": 0.1889,
+          "pct_suppression_leakage": 0.39,
+          "pct_suppression_ec_leakage": 0.45,
+          "pct_suppression_recruitment": 23.22,
+          "pct_suppression_fibrosis": 1.0
+        },
+        "anti_tnfa": {
+          "delta_Gstar_whole_mM": 0.027,
+          "delta_Gstar_tile_mM": 0.1194,
+          "pct_suppression_leakage": 28.79,
+          "pct_suppression_ec_leakage": 35.68,
+          "pct_suppression_recruitment": 33.68,
+          "pct_suppression_fibrosis": 2.2
+        }
+      },
+      "elapsed_s": 10.8
+    },
+    {
+      "organ_bed": "retinal",
+      "sample_id": "Retinal_PDR_GSM5277737",
+      "donor_id": "PDR_GSM5277737",
+      "disease_state": "Human_PDR",
+      "spatial_provenance": "REAL_HUMAN_DR_SCRNA_ANATOMICAL_BRB_TOPOLOGY",
+      "n_total": 824,
+      "n_routed": 730,
+      "n_parenchyma": 94,
+      "barrier_stoichiometry": {
+        "n_ec": 140,
+        "n_mural_pericyte": 44,
+        "mural_profiled": true,
+        "pericyte_to_ec_ratio": 0.3143,
+        "tj_baseline_sum": 4.5309,
+        "plvap_baseline_mean": 0.0222,
+        "tj_to_fenestration_ratio": 16.8292,
+        "sample_measured_tj_sum": 4.8516,
+        "sample_measured_plvap_mean": 0.1105,
+        "sample_measured_R_TJ_Fen": 13.5983,
+        "ref_tj_inpanel_sum": 3.7677,
+        "sample_tj_reserve_depletion": 0.0,
+        "sample_plvap_excess": 0.0883,
+        "tj_dependency_leak_gain": 2.8725,
+        "pericyte_deficit_leak_gain": 1.2241
+      },
+      "metabolic_o2_demand_gain": 1.0021,
+      "zero_drift_5p5_max": 0.0,
+      "Gstar_HG_only_mM": 5.683,
+      "Gstar_HG_Hypoxia_mM": 5.57,
+      "Gstar_4Axis_mM": 5.533,
+      "tile_Gstar_HG_only_mM": 6.8209,
+      "tile_Gstar_HG_Hypoxia_mM": 6.6285,
+      "tile_Gstar_4Axis_mM": 6.4854,
+      "hypoxic_delta_tile_Gstar_mM": -0.1924,
+      "shared_core_HG_Hypoxia": {
+        "ec_dS_CCL2": 3.12015,
+        "ec_dS_VCAM1": 0.01469,
+        "ec_dS_ICAM1": 0.97575,
+        "ec_dS_VEGFA": 0.15646,
+        "ec_dS_CXCL10": 0.00722,
+        "ec_dF_NO": -0.36359,
+        "ec_dF_ROS_AGE": 0.03737,
+        "ec_dx_TJ_mean": 0.03277,
+        "ec_paracrine_l2": 1.35848,
+        "macrophage_paracrine_l2": 0.36511
+      },
+      "shared_core_4Axis": {
+        "ec_dS_CCL2": 48.3167,
+        "ec_dS_VCAM1": 8.76168,
+        "ec_dS_ICAM1": 17.62169,
+        "ec_dS_VEGFA": 0.47427,
+        "ec_dS_CXCL10": 11.9327,
+        "ec_dF_NO": -0.51736,
+        "ec_dF_ROS_AGE": 0.10398,
+        "ec_dx_TJ_mean": 0.02768,
+        "ec_paracrine_l2": 1.64231,
+        "macrophage_paracrine_l2": 0.5726
+      },
+      "fields_HG_only": {
+        "mean_leakage": 0.09978,
+        "p90_leakage": 0.23004,
+        "ec_mean_leakage": 1.18621,
+        "ec_p90_leakage": 1.69156,
+        "perivasc_mean_leakage": 0.5706,
+        "mean_recruitment": 0.19785,
+        "p90_recruitment": 0.4007,
+        "mean_fibrosis": 0.38199,
+        "p90_fibrosis": 0.75044
+      },
+      "fields_HG_Hypoxia": {
+        "mean_leakage": 0.74809,
+        "p90_leakage": 1.5895,
+        "ec_mean_leakage": 7.99979,
+        "ec_p90_leakage": 10.32073,
+        "perivasc_mean_leakage": 3.98544,
+        "mean_recruitment": 0.59325,
+        "p90_recruitment": 1.11202,
+        "mean_fibrosis": 0.43041,
+        "p90_fibrosis": 0.84659
+      },
+      "fields_4Axis": {
+        "mean_leakage": 1.59959,
+        "p90_leakage": 3.63524,
+        "ec_mean_leakage": 19.17174,
+        "ec_p90_leakage": 24.90179,
+        "perivasc_mean_leakage": 9.35533,
+        "mean_recruitment": 1.60317,
+        "p90_recruitment": 3.13363,
+        "mean_fibrosis": 0.58988,
+        "p90_fibrosis": 1.04582
+      },
+      "counterfactual_rescues": {
+        "baricitinib_1uM": {
+          "delta_Gstar_whole_mM": 0.092,
+          "delta_Gstar_tile_mM": 0.3691,
+          "pct_suppression_leakage": 5.07,
+          "pct_suppression_ec_leakage": 4.22,
+          "pct_suppression_recruitment": 14.54,
+          "pct_suppression_fibrosis": 29.37
+        },
+        "anti_vegfa": {
+          "delta_Gstar_whole_mM": 0.03,
+          "delta_Gstar_tile_mM": 0.2313,
+          "pct_suppression_leakage": 64.71,
+          "pct_suppression_ec_leakage": 62.67,
+          "pct_suppression_recruitment": 0.82,
+          "pct_suppression_fibrosis": 0.89
+        },
+        "anti_ccl2": {
+          "delta_Gstar_whole_mM": 0.045,
+          "delta_Gstar_tile_mM": 0.1636,
+          "pct_suppression_leakage": 0.56,
+          "pct_suppression_ec_leakage": 0.57,
+          "pct_suppression_recruitment": 23.82,
+          "pct_suppression_fibrosis": 1.0
+        },
+        "anti_tnfa": {
+          "delta_Gstar_whole_mM": 0.012,
+          "delta_Gstar_tile_mM": 0.0942,
+          "pct_suppression_leakage": 33.63,
+          "pct_suppression_ec_leakage": 37.02,
+          "pct_suppression_recruitment": 38.55,
+          "pct_suppression_fibrosis": 1.87
+        }
+      },
+      "elapsed_s": 11.0
+    },
+    {
+      "organ_bed": "retinal",
+      "sample_id": "Retinal_PDR_GSM5690478",
+      "donor_id": "PDR_GSM5690478",
+      "disease_state": "Human_PDR",
+      "spatial_provenance": "REAL_HUMAN_DR_SCRNA_ANATOMICAL_BRB_TOPOLOGY",
+      "n_total": 896,
+      "n_routed": 770,
+      "n_parenchyma": 126,
+      "barrier_stoichiometry": {
+        "n_ec": 105,
+        "n_mural_pericyte": 106,
+        "mural_profiled": true,
+        "pericyte_to_ec_ratio": 1.0095,
+        "tj_baseline_sum": 4.5309,
+        "plvap_baseline_mean": 0.0222,
+        "tj_to_fenestration_ratio": 16.8292,
+        "sample_measured_tj_sum": 1.6183,
+        "sample_measured_plvap_mean": 1.0001,
+        "sample_measured_R_TJ_Fen": 1.3345,
+        "ref_tj_inpanel_sum": 3.7677,
+        "sample_tj_reserve_depletion": 0.6092,
+        "sample_plvap_excess": 0.9779,
+        "tj_dependency_leak_gain": 2.8725,
+        "pericyte_deficit_leak_gain": 1.0307
+      },
+      "metabolic_o2_demand_gain": 1.0277,
+      "zero_drift_5p5_max": 0.0,
+      "Gstar_HG_only_mM": 5.559,
+      "Gstar_HG_Hypoxia_mM": 5.514,
+      "Gstar_4Axis_mM": 5.507,
+      "tile_Gstar_HG_only_mM": 6.6418,
+      "tile_Gstar_HG_Hypoxia_mM": 6.5605,
+      "tile_Gstar_4Axis_mM": 6.4434,
+      "hypoxic_delta_tile_Gstar_mM": -0.0813,
+      "shared_core_HG_Hypoxia": {
+        "ec_dS_CCL2": 7.80789,
+        "ec_dS_VCAM1": 0.01638,
+        "ec_dS_ICAM1": 0.8447,
+        "ec_dS_VEGFA": 0.24553,
+        "ec_dS_CXCL10": 0.01445,
+        "ec_dF_NO": -0.37261,
+        "ec_dF_ROS_AGE": 0.04452,
+        "ec_dx_TJ_mean": 0.0348,
+        "ec_paracrine_l2": 1.4038,
+        "macrophage_paracrine_l2": 0.53459
+      },
+      "shared_core_4Axis": {
+        "ec_dS_CCL2": 120.4538,
+        "ec_dS_VCAM1": 2.69942,
+        "ec_dS_ICAM1": 15.78752,
+        "ec_dS_VEGFA": 0.73456,
+        "ec_dS_CXCL10": 25.54067,
+        "ec_dF_NO": -0.54211,
+        "ec_dF_ROS_AGE": 0.09823,
+        "ec_dx_TJ_mean": 0.04638,
+        "ec_paracrine_l2": 1.86311,
+        "macrophage_paracrine_l2": 0.69047
+      },
+      "fields_HG_only": {
+        "mean_leakage": 0.12693,
+        "p90_leakage": 0.33163,
+        "ec_mean_leakage": 1.94824,
+        "ec_p90_leakage": 2.60116,
+        "perivasc_mean_leakage": 0.81339,
+        "mean_recruitment": 0.27595,
+        "p90_recruitment": 0.65163,
+        "mean_fibrosis": 0.7081,
+        "p90_fibrosis": 1.24397
+      },
+      "fields_HG_Hypoxia": {
+        "mean_leakage": 1.01743,
+        "p90_leakage": 2.32801,
+        "ec_mean_leakage": 14.13057,
+        "ec_p90_leakage": 15.83761,
+        "perivasc_mean_leakage": 6.04568,
+        "mean_recruitment": 0.88445,
+        "p90_recruitment": 1.61489,
+        "mean_fibrosis": 0.80347,
+        "p90_fibrosis": 1.44314
+      },
+      "fields_4Axis": {
+        "mean_leakage": 2.24328,
+        "p90_leakage": 5.1854,
+        "ec_mean_leakage": 33.72401,
+        "ec_p90_leakage": 37.78378,
+        "perivasc_mean_leakage": 14.26031,
+        "mean_recruitment": 1.9232,
+        "p90_recruitment": 3.72827,
+        "mean_fibrosis": 1.01278,
+        "p90_fibrosis": 1.76874
+      },
+      "counterfactual_rescues": {
+        "baricitinib_1uM": {
+          "delta_Gstar_whole_mM": 0.032,
+          "delta_Gstar_tile_mM": 0.1604,
+          "pct_suppression_leakage": 4.35,
+          "pct_suppression_ec_leakage": 4.05,
+          "pct_suppression_recruitment": 15.36,
+          "pct_suppression_fibrosis": 22.98
+        },
+        "anti_vegfa": {
+          "delta_Gstar_whole_mM": 0.013,
+          "delta_Gstar_tile_mM": 0.1346,
+          "pct_suppression_leakage": 65.25,
+          "pct_suppression_ec_leakage": 62.93,
+          "pct_suppression_recruitment": 0.63,
+          "pct_suppression_fibrosis": 0.75
+        },
+        "anti_ccl2": {
+          "delta_Gstar_whole_mM": 0.01,
+          "delta_Gstar_tile_mM": 0.0388,
+          "pct_suppression_leakage": 0.33,
+          "pct_suppression_ec_leakage": 0.37,
+          "pct_suppression_recruitment": 25.18,
+          "pct_suppression_fibrosis": 0.66
+        },
+        "anti_tnfa": {
+          "delta_Gstar_whole_mM": 0.003,
+          "delta_Gstar_tile_mM": 0.0153,
+          "pct_suppression_leakage": 36.08,
+          "pct_suppression_ec_leakage": 37.89,
+          "pct_suppression_recruitment": 41.91,
+          "pct_suppression_fibrosis": 3.68
+        }
+      },
+      "elapsed_s": 11.7
+    },
+    {
+      "organ_bed": "retinal",
+      "sample_id": "Retinal_PDR_GSM5690479",
+      "donor_id": "PDR_GSM5690479",
+      "disease_state": "Human_PDR",
+      "spatial_provenance": "REAL_HUMAN_DR_SCRNA_ANATOMICAL_BRB_TOPOLOGY",
+      "n_total": 1077,
+      "n_routed": 897,
+      "n_parenchyma": 180,
+      "barrier_stoichiometry": {
+        "n_ec": 213,
+        "n_mural_pericyte": 64,
+        "mural_profiled": true,
+        "pericyte_to_ec_ratio": 0.3005,
+        "tj_baseline_sum": 4.5309,
+        "plvap_baseline_mean": 0.0222,
+        "tj_to_fenestration_ratio": 16.8292,
+        "sample_measured_tj_sum": 1.6889,
+        "sample_measured_plvap_mean": 0.3421,
+        "sample_measured_R_TJ_Fen": 2.9366,
+        "ref_tj_inpanel_sum": 3.7677,
+        "sample_tj_reserve_depletion": 0.5945,
+        "sample_plvap_excess": 0.3199,
+        "tj_dependency_leak_gain": 2.8725,
+        "pericyte_deficit_leak_gain": 1.2331
+      },
+      "metabolic_o2_demand_gain": 1.033,
+      "zero_drift_5p5_max": 0.0,
+      "Gstar_HG_only_mM": 5.558,
+      "Gstar_HG_Hypoxia_mM": 5.516,
+      "Gstar_4Axis_mM": 5.508,
+      "tile_Gstar_HG_only_mM": 6.4405,
+      "tile_Gstar_HG_Hypoxia_mM": 6.2868,
+      "tile_Gstar_4Axis_mM": 6.2443,
+      "hypoxic_delta_tile_Gstar_mM": -0.1537,
+      "shared_core_HG_Hypoxia": {
+        "ec_dS_CCL2": 7.90223,
+        "ec_dS_VCAM1": 0.02758,
+        "ec_dS_ICAM1": 0.84709,
+        "ec_dS_VEGFA": 0.23576,
+        "ec_dS_CXCL10": 0.00666,
+        "ec_dF_NO": -0.37234,
+        "ec_dF_ROS_AGE": 0.0445,
+        "ec_dx_TJ_mean": 0.0379,
+        "ec_paracrine_l2": 1.4091,
+        "macrophage_paracrine_l2": 0.5247
+      },
+      "shared_core_4Axis": {
+        "ec_dS_CCL2": 130.0528,
+        "ec_dS_VCAM1": 4.39597,
+        "ec_dS_ICAM1": 15.92311,
+        "ec_dS_VEGFA": 0.70528,
+        "ec_dS_CXCL10": 11.1878,
+        "ec_dF_NO": -0.5529,
+        "ec_dF_ROS_AGE": 0.09864,
+        "ec_dx_TJ_mean": 0.05302,
+        "ec_paracrine_l2": 2.01486,
+        "macrophage_paracrine_l2": 0.76294
+      },
+      "fields_HG_only": {
+        "mean_leakage": 0.21875,
+        "p90_leakage": 0.49484,
+        "ec_mean_leakage": 1.86154,
+        "ec_p90_leakage": 2.7408,
+        "perivasc_mean_leakage": 0.90201,
+        "mean_recruitment": 0.42883,
+        "p90_recruitment": 0.88031,
+        "mean_fibrosis": 0.50277,
+        "p90_fibrosis": 0.93144
+      },
+      "fields_HG_Hypoxia": {
+        "mean_leakage": 1.56485,
+        "p90_leakage": 3.26361,
+        "ec_mean_leakage": 12.82266,
+        "ec_p90_leakage": 14.27816,
+        "perivasc_mean_leakage": 6.34058,
+        "mean_recruitment": 1.01317,
+        "p90_recruitment": 1.80176,
+        "mean_fibrosis": 0.56538,
+        "p90_fibrosis": 1.05053
+      },
+      "fields_4Axis": {
+        "mean_leakage": 3.6002,
+        "p90_leakage": 7.91547,
+        "ec_mean_leakage": 31.18101,
+        "ec_p90_leakage": 35.47977,
+        "perivasc_mean_leakage": 15.23695,
+        "mean_recruitment": 2.68393,
+        "p90_recruitment": 4.75758,
+        "mean_fibrosis": 0.78408,
+        "p90_fibrosis": 1.34267
+      },
+      "counterfactual_rescues": {
+        "baricitinib_1uM": {
+          "delta_Gstar_whole_mM": 0.036,
+          "delta_Gstar_tile_mM": 0.1204,
+          "pct_suppression_leakage": 4.32,
+          "pct_suppression_ec_leakage": 3.9,
+          "pct_suppression_recruitment": 15.42,
+          "pct_suppression_fibrosis": 27.15
+        },
+        "anti_vegfa": {
+          "delta_Gstar_whole_mM": 0.01,
+          "delta_Gstar_tile_mM": 0.1633,
+          "pct_suppression_leakage": 63.44,
+          "pct_suppression_ec_leakage": 62.67,
+          "pct_suppression_recruitment": 0.32,
+          "pct_suppression_fibrosis": 0.62
+        },
+        "anti_ccl2": {
+          "delta_Gstar_whole_mM": 0.015,
+          "delta_Gstar_tile_mM": 0.0341,
+          "pct_suppression_leakage": 0.36,
+          "pct_suppression_ec_leakage": 0.39,
+          "pct_suppression_recruitment": 25.61,
+          "pct_suppression_fibrosis": 0.93
+        },
+        "anti_tnfa": {
+          "delta_Gstar_whole_mM": 0.003,
+          "delta_Gstar_tile_mM": 0.0233,
+          "pct_suppression_leakage": 37.11,
+          "pct_suppression_ec_leakage": 38.72,
+          "pct_suppression_recruitment": 42.69,
+          "pct_suppression_fibrosis": 1.73
+        }
+      },
+      "elapsed_s": 12.4
+    }
+  ]
+}

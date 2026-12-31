@@ -1,0 +1,7 @@
+organ,state,n_constructs,ec_leakage_mean,ec_leakage_p90,recruitment_mean,fibrosis_mean,tile_Gstar_4Axis_mM
+renal,healthy_summary,1,7.5858,10.0781,3.8666,0.5932,6.812
+renal,diseased_summary,1,9.1629,11.2163,6.9969,1.2768,5.945
+cardiac,healthy_summary,2,15.4545,18.0192,2.1204,0.3105,5.761
+cardiac,diseased_summary,8,18.7495,21.6259,2.155,0.6571,5.543
+retinal,healthy_summary,3,19.677,24.5792,1.0945,0.1421,10.384
+retinal,diseased_summary,5,27.8691,33.2031,1.6906,0.6448,6.63

@@ -1,0 +1,341 @@
+{
+  "susztak_visium_pure_dkd_ctrl_n9": {
+    "m3_ec_vs_egfr": {
+      "n": 9,
+      "spearman_rho": 0.7833,
+      "spearman_p": 0.012519873019449885,
+      "pearson_r": 0.7721,
+      "pearson_p": 0.014774288227557067
+    },
+    "m3_ec_vs_fibrosis": {
+      "n": 9,
+      "spearman_rho": -0.5667,
+      "spearman_p": 0.1116329876114912,
+      "pearson_r": -0.8966,
+      "pearson_p": 0.0010553554564054865
+    },
+    "m3_mac_vs_egfr": {
+      "n": 9,
+      "spearman_rho": -0.2167,
+      "spearman_p": 0.5755148957119259,
+      "pearson_r": -0.1901,
+      "pearson_p": 0.6242588096400891
+    },
+    "m3_mac_vs_fibrosis": {
+      "n": 9,
+      "spearman_rho": 0.4667,
+      "spearman_p": 0.2053863511058121,
+      "pearson_r": 0.2709,
+      "pearson_p": 0.4807760529967496
+    },
+    "mol_fib_vs_egfr": {
+      "n": 9,
+      "spearman_rho": -0.05,
+      "spearman_p": 0.8983528043506303,
+      "pearson_r": -0.2326,
+      "pearson_p": 0.5469269508276576
+    },
+    "mol_fib_vs_fibrosis": {
+      "n": 9,
+      "spearman_rho": 0.3833,
+      "spearman_p": 0.3084952723803716,
+      "pearson_r": 0.5648,
+      "pearson_p": 0.1130860934332778
+    },
+    "author_myofib_vs_fibrosis": {
+      "n": 9,
+      "spearman_rho": 0.9,
+      "spearman_p": 0.0009430623223403288,
+      "pearson_r": 0.9261,
+      "pearson_p": 0.00033634506803501826
+    },
+    "author_myofib_vs_egfr": {
+      "n": 9,
+      "spearman_rho": -0.5667,
+      "spearman_p": 0.1116329876114912,
+      "pearson_r": -0.6644,
+      "pearson_p": 0.050936788709253764
+    },
+    "bari_mac_l2_vs_fibrosis": {
+      "n": 9,
+      "spearman_rho": -0.3167,
+      "spearman_p": 0.406397014486386,
+      "pearson_r": -0.5301,
+      "pearson_p": 0.14208048740403711
+    },
+    "bari_mac_pw_vs_fibrosis": {
+      "n": 9,
+      "spearman_rho": 0.6333,
+      "spearman_p": 0.06708578689234572,
+      "pearson_r": 0.8365,
+      "pearson_p": 0.004937342755686571
+    },
+    "bari_ec_l2_vs_egfr": {
+      "n": 9,
+      "spearman_rho": 0.2833,
+      "spearman_p": 0.46003032896572005,
+      "pearson_r": 0.3381,
+      "pearson_p": 0.373465173406696
+    },
+    "bari_ec_l2_vs_fibrosis": {
+      "n": 9,
+      "spearman_rho": -0.7,
+      "spearman_p": 0.03576957497026173,
+      "pearson_r": -0.5565,
+      "pearson_p": 0.11964067454002901
+    }
+  },
+  "susztak_visium_all_incl_hkd_n14": {
+    "m3_ec_vs_fibrosis": {
+      "n": 14,
+      "spearman_rho": -0.6431,
+      "spearman_p": 0.013101407738625767,
+      "pearson_r": -0.6835,
+      "pearson_p": 0.007038601850305398
+    },
+    "m3_ec_vs_egfr": {
+      "n": 14,
+      "spearman_rho": 0.3714,
+      "spearman_p": 0.19102081204361632,
+      "pearson_r": 0.3243,
+      "pearson_p": 0.25789881014259786
+    },
+    "author_myofib_vs_fibrosis": {
+      "n": 14,
+      "spearman_rho": 0.7315,
+      "spearman_p": 0.0029460428596152772,
+      "pearson_r": 0.4297,
+      "pearson_p": 0.12517574364042477
+    },
+    "bari_mac_l2_vs_fibrosis": {
+      "n": 14,
+      "spearman_rho": -0.1768,
+      "spearman_p": 0.5454200346645285,
+      "pearson_r": -0.4267,
+      "pearson_p": 0.12807566688598648
+    }
+  },
+  "kpmp_gse183456_n16": {
+    "n_ref": 6,
+    "n_dm_ckd": 10,
+    "n_strict_dkd": 6,
+    "mac_ref_mean": 3.48,
+    "mac_dm_mean": 6.43,
+    "mac_strict_dkd_mean": 6.95,
+    "mac_dm_vs_ref_mwu_p": 0.004745254745254745,
+    "mac_strict_dkd_vs_ref_mwu_p": 0.008658008658008658,
+    "fib_dm_vs_ref_mwu_p": 0.26348651348651353,
+    "mol_fib_vs_kpmp_egfr_n9": {
+      "n": 9,
+      "spearman_rho": -0.7227,
+      "spearman_p": 0.0278302398878361,
+      "pearson_r": -0.7359,
+      "pearson_p": 0.02380991476842203
+    },
+    "m3_mac_vs_kpmp_egfr_n9": {
+      "n": 9,
+      "spearman_rho": -0.5883,
+      "spearman_p": 0.09567914828620004,
+      "pearson_r": -0.492,
+      "pearson_p": 0.17850927048931525
+    },
+    "m3_ec_vs_kpmp_egfr_n9": {
+      "n": 9,
+      "spearman_rho": 0.1008,
+      "spearman_p": 0.7962955385080446,
+      "pearson_r": 0.1964,
+      "pearson_p": 0.6124803750100958
+    }
+  },
+  "hpap_gse296626_n20": {
+    "ins_pos_vs_stage": {
+      "n": 20,
+      "spearman_rho": -0.8499,
+      "spearman_p": 2.107531168009377e-06,
+      "pearson_r": -0.8445,
+      "pearson_p": 2.831196284773191e-06
+    },
+    "ins_mean_vs_stage": {
+      "n": 20,
+      "spearman_rho": -0.868,
+      "spearman_p": 7.100710242015434e-07,
+      "pearson_r": -0.894,
+      "pearson_p": 1.0868112951146153e-07
+    },
+    "ins_pos_vs_hba1c": {
+      "n": 19,
+      "spearman_rho": -0.7148,
+      "spearman_p": 0.0005834219138233042,
+      "pearson_r": -0.8516,
+      "pearson_p": 3.740548951698911e-06
+    },
+    "ins_mean_vs_hba1c": {
+      "n": 19,
+      "spearman_rho": -0.7641,
+      "spearman_p": 0.0001399134827167666,
+      "pearson_r": -0.8604,
+      "pearson_p": 2.298353409089173e-06
+    },
+    "ins_pos_vs_cpeptide": {
+      "n": 20,
+      "spearman_rho": 0.6847,
+      "spearman_p": 0.0008658613145851285,
+      "pearson_r": 0.7445,
+      "pearson_p": 0.00016649054703501628
+    },
+    "ins_mean_vs_cpeptide": {
+      "n": 20,
+      "spearman_rho": 0.7495,
+      "spearman_p": 0.000142204869257839,
+      "pearson_r": 0.7896,
+      "pearson_p": 3.4801255332867616e-05
+    },
+    "m3_mac_vs_stage": {
+      "n": 20,
+      "spearman_rho": 0.2888,
+      "spearman_p": 0.21690351635523306,
+      "pearson_r": 0.2254,
+      "pearson_p": 0.33936062567172054
+    },
+    "m3_mac_vs_hba1c": {
+      "n": 19,
+      "spearman_rho": 0.074,
+      "spearman_p": 0.7634315671973085,
+      "pearson_r": 0.0047,
+      "pearson_p": 0.9849053186780574
+    },
+    "m3_bcell_vs_stage": {
+      "n": 20,
+      "spearman_rho": -0.2616,
+      "spearman_p": 0.265241947189945,
+      "pearson_r": -0.1097,
+      "pearson_p": 0.6451844156969186
+    },
+    "m3_bcell_vs_hba1c": {
+      "n": 19,
+      "spearman_rho": -0.1778,
+      "spearman_p": 0.46642630131307733,
+      "pearson_r": -0.2009,
+      "pearson_p": 0.4095880299206571
+    },
+    "m3_imm_vs_stage": {
+      "n": 20,
+      "spearman_rho": 0.1961,
+      "spearman_p": 0.4072772253755719,
+      "pearson_r": 0.317,
+      "pearson_p": 0.1732221708537905
+    },
+    "m3_imm_vs_hba1c": {
+      "n": 19,
+      "spearman_rho": 0.0915,
+      "spearman_p": 0.7093349732492613,
+      "pearson_r": 0.2713,
+      "pearson_p": 0.26118427675909167
+    },
+    "m3_ec_vs_stage": {
+      "n": 20,
+      "spearman_rho": 0.156,
+      "spearman_p": 0.5114623557945396,
+      "pearson_r": 0.1792,
+      "pearson_p": 0.4497199666312932
+    },
+    "mol_cd68_vs_stage": {
+      "n": 20,
+      "spearman_rho": 0.5695,
+      "spearman_p": 0.008771344245498518,
+      "pearson_r": 0.4533,
+      "pearson_p": 0.044704383528453115
+    },
+    "ins_pos_kruskal_3grp_p": 0.0009906563475915373,
+    "ins_pos_t1d_vs_nd_mwu_p": 0.001554001554001554,
+    "m3_bcell_t1d_vs_nd_mwu_p": 0.3543123543123543,
+    "m3_mac_t1d_vs_nd_mwu_p": 0.43512043512043513,
+    "stage_means": {
+      "ND": {
+        "n": 5,
+        "ins_pos_pct": 95.0,
+        "ins_mean": 2.467,
+        "m3_imm_pct": 14.09,
+        "m3_mac_pct": 2.13,
+        "m3_bcell_pct": 0.23
+      },
+      "sAAb+": {
+        "n": 3,
+        "ins_pos_pct": 99.5,
+        "ins_mean": 2.68,
+        "m3_imm_pct": 13.1,
+        "m3_mac_pct": 1.38,
+        "m3_bcell_pct": 0.18
+      },
+      "mAAb+": {
+        "n": 4,
+        "ins_pos_pct": 87.4,
+        "ins_mean": 1.782,
+        "m3_imm_pct": 17.08,
+        "m3_mac_pct": 4.24,
+        "m3_bcell_pct": 0.33
+      },
+      "T1D": {
+        "n": 8,
+        "ins_pos_pct": 12.9,
+        "ins_mean": 0.117,
+        "m3_imm_pct": 17.15,
+        "m3_mac_pct": 2.98,
+        "m3_bcell_pct": 0.17
+      }
+    }
+  },
+  "t2d_gse264331_n6": {
+    "m3_ec_vs_hba1c": {
+      "n": 6,
+      "spearman_rho": -0.116,
+      "spearman_p": 0.826848213385815,
+      "pearson_r": -0.3807,
+      "pearson_p": 0.4565493711476707
+    },
+    "m3_mac_vs_hba1c": {
+      "n": 6,
+      "spearman_rho": 0.3189,
+      "spearman_p": 0.537900560470205,
+      "pearson_r": -0.1373,
+      "pearson_p": 0.795365992055843
+    },
+    "ins_mean_vs_hba1c": {
+      "n": 6,
+      "spearman_rho": -0.087,
+      "spearman_p": 0.8698803787001028,
+      "pearson_r": -0.5059,
+      "pearson_p": 0.3058351457938403
+    }
+  },
+  "pancreas_pooled_n25_hba1c": {
+    "ins_pos_vs_hba1c": {
+      "n": 25,
+      "spearman_rho": -0.5164,
+      "spearman_p": 0.008222009863603063,
+      "pearson_r": -0.8157,
+      "pearson_p": 6.751550203224266e-07
+    },
+    "ins_mean_vs_hba1c": {
+      "n": 25,
+      "spearman_rho": -0.5307,
+      "spearman_p": 0.006348383626344398,
+      "pearson_r": -0.6989,
+      "pearson_p": 0.00010158164268315011
+    },
+    "m3_mac_vs_hba1c": {
+      "n": 25,
+      "spearman_rho": 0.1123,
+      "spearman_p": 0.592917943326112,
+      "pearson_r": 0.0034,
+      "pearson_p": 0.9870615616398677
+    },
+    "m3_bcell_vs_hba1c": {
+      "n": 25,
+      "spearman_rho": -0.0969,
+      "spearman_p": 0.6450425922312619,
+      "pearson_r": -0.1175,
+      "pearson_p": 0.5757619886019908
+    }
+  }
+}

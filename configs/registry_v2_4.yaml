@@ -1,0 +1,251 @@
+version: specialist_zoo_v2.4_exp94
+experiment: 'Exp 94 (Tier-2 Tissue & Vascular Scale-Out: 8 -> 12 Subtypes with Strict
+  Gate-3 Standalone vs Lineage-Adapter Adjudication)'
+specialists:
+  venous_ec:
+    champion_fm: scfoundation
+    S_champion: 0.52863
+    dx_r_Top50: 0.4194
+    PDS_WithinSubtype: 0.7
+    DEG_DirAcc: 0.6964
+    Energy_Dist: 8.4231
+    zero_drift: 0.0
+    bundle_size_mb: 16.64
+    lora_domain_path: adapters/venous_ec/scfoundation/lora_domain.pt
+    lora_perturb_path: adapters/venous_ec/scfoundation/lora_perturb_fold0.pt
+    calibrator_path: calibrators/venous_ec/scfoundation/calibrator_fold0.pt
+    grn_csv: results/grn_venous_ec_scfoundation.csv
+    v2_stage: Exp87_A3
+    v2_kept_methods:
+    - Exp87(A3)
+    v2_lora_domain_path: exp87_baton1/adapters/venous_ec/scfoundation/lora_domain.pt
+    v2_checkpoint_path: checkpoints_exp87/venous_ec/scfoundation/exp87_fold0.pt
+    v21_backbone_display: scfoundation
+    v21_stage: Exp86_scFoundation_Anchor
+    v21_kept_methods:
+    - Exp86_scFoundation_Rollback_NonRegressionFloor
+    v21_lora_domain_path: exp89_polish/adapters/venous_ec/scfoundation/lora_domain.pt
+  arterial_ec:
+    champion_fm: geneformer_v2
+    S_champion: 0.45729
+    dx_r_Top50: 0.3618
+    PDS_WithinSubtype: 0.6058
+    DEG_DirAcc: 0.6519
+    Energy_Dist: 6.8057
+    zero_drift: 0.0
+    bundle_size_mb: 7.125
+    lora_domain_path: adapters/arterial_ec/geneformer_v2/lora_domain.pt
+    lora_perturb_path: adapters/arterial_ec/geneformer_v2/lora_perturb_fold0.pt
+    calibrator_path: calibrators/arterial_ec/geneformer_v2/calibrator_fold0.pt
+    grn_csv: exp89_polish/results/grn_arterial_ec_geneformer_v2_i4096.csv
+    v2_stage: Exp87_A3
+    v2_kept_methods:
+    - Exp87(A3)
+    v2_lora_domain_path: exp87_baton1/adapters/arterial_ec/geneformer_v2/lora_domain.pt
+    v2_checkpoint_path: checkpoints_exp87/arterial_ec/geneformer_v2/exp87_fold0.pt
+    v21_backbone_display: geneformer_v2
+    v21_stage: Exp89_i4096_OrthoDecomp
+    v21_kept_methods:
+    - i4096
+    - DirectionPreservingCal
+    - OrthoCommonSpecificDecomp
+    - GRN2Hop(eta=0.15)
+    v21_lora_domain_path: exp89_polish/adapters/arterial_ec/geneformer_v2/lora_domain.pt
+  cd4_t:
+    champion_fm: geneformer_v2
+    S_champion: 0.59407
+    dx_r_Top50: 0.5955
+    PDS_WithinSubtype: 0.5927
+    DEG_DirAcc: 0.7998
+    Energy_Dist: 5.3805
+    zero_drift: 0.0
+    bundle_size_mb: 11.84
+    lora_domain_path: adapters/cd4_t/geneformer_v2/lora_domain.pt
+    lora_perturb_path: adapters/cd4_t/geneformer_v2/lora_perturb_fold0.pt
+    calibrator_path: calibrators/cd4_t/geneformer_v2/calibrator_fold0.pt
+    grn_csv: exp89_polish/results/grn_cd4_t_geneformer_v2_i4096.csv
+    v2_stage: B1_chem_plus_geneset
+    v2_kept_methods:
+    - Exp87(A3)
+    - Method3_Drug2Gene
+    v2_lora_domain_path: exp87_baton1/adapters/cd4_t/geneformer_v2/lora_domain.pt
+    v2_checkpoint_path: checkpoints_exp88/cd4_t/geneformer_v2/exp88_fold0.pt
+    v21_backbone_display: geneformer_v2
+    v21_stage: Exp89_Val_Gated_Fusion
+    v21_kept_methods:
+    - i4096
+    - DirectionPreservingCal
+    - Val_Gated_Fusion
+    v21_lora_domain_path: exp89_polish/adapters/cd4_t/geneformer_v2/lora_domain.pt
+  cd14_mono:
+    champion_fm: geneformer_v2
+    S_champion: 0.59616
+    dx_r_Top50: 0.6167
+    PDS_WithinSubtype: 0.5632
+    DEG_DirAcc: 0.7991
+    Energy_Dist: 5.9872
+    zero_drift: 0.0
+    bundle_size_mb: 11.84
+    lora_domain_path: adapters/cd14_mono/geneformer_v2/lora_domain.pt
+    lora_perturb_path: adapters/cd14_mono/geneformer_v2/lora_perturb_fold0.pt
+    calibrator_path: calibrators/cd14_mono/geneformer_v2/calibrator_fold0.pt
+    grn_csv: exp89_polish/results/grn_cd14_mono_geneformer_v2_i4096.csv
+    v2_stage: B3_shared_drug_prealign
+    v2_kept_methods:
+    - Exp87(A3)
+    - Method3_Drug2Gene
+    - Method6_SharedDrugAlign
+    v2_lora_domain_path: exp87_baton1/adapters/cd14_mono/geneformer_v2/lora_domain.pt
+    v2_checkpoint_path: checkpoints_exp88/cd14_mono/geneformer_v2/exp88_fold0.pt
+    v21_backbone_display: geneformer_v2
+    v21_stage: Exp89_Val_Gated_Fusion
+    v21_kept_methods:
+    - i4096
+    - DirectionPreservingCal
+    - Val_Gated_Fusion
+    v21_lora_domain_path: exp89_polish/adapters/cd14_mono/geneformer_v2/lora_domain.pt
+  cd8_t:
+    champion_fm: geneformer_v2
+    dx_r_Top50: 0.6145
+    dx_r_Top50_cytokine: 0.7542
+    PDS_WithinSubtype: 0.7318
+    DEG_DirAcc: 0.8011
+    zero_drift: 0.0
+    bundle_size_mb: 16.645
+    lora_domain_path: adapters/cd8_t/geneformer_v2/lora_domain.pt
+    lora_perturb_path: adapters/cd8_t/geneformer_v2/lora_perturb_fold0.pt
+    calibrator_path: calibrators/cd8_t/geneformer_v2/calibrator_fold0.pt
+    grn_csv: results/grn_cd8_t_geneformer_v2_i4096.csv
+    v22_stage: Exp92_U5_i4096_ValGated
+  nk_cell:
+    champion_fm: geneformer_v2
+    dx_r_Top50: 0.5248
+    dx_r_Top50_cytokine: 0.6983
+    PDS_WithinSubtype: 0.5578
+    DEG_DirAcc: 0.7569
+    zero_drift: 0.0
+    bundle_size_mb: 16.645
+    lora_domain_path: adapters/nk_cell/geneformer_v2/lora_domain.pt
+    lora_perturb_path: adapters/nk_cell/geneformer_v2/lora_perturb_fold0.pt
+    calibrator_path: calibrators/nk_cell/geneformer_v2/calibrator_fold0.pt
+    grn_csv: results/grn_nk_cell_geneformer_v2_i4096.csv
+    v22_stage: Exp92_U5_i4096_ValGated
+  b_cell:
+    champion_fm: geneformer_v2
+    dx_r_Top50: 0.5815
+    dx_r_Top50_cytokine: 0.7219
+    PDS_WithinSubtype: 0.5861
+    DEG_DirAcc: 0.7897
+    zero_drift: 0.0
+    bundle_size_mb: 16.645
+    lora_domain_path: adapters/b_cell/geneformer_v2/lora_domain.pt
+    lora_perturb_path: adapters/b_cell/geneformer_v2/lora_perturb_fold0.pt
+    calibrator_path: calibrators/b_cell/geneformer_v2/calibrator_fold0.pt
+    grn_csv: results/grn_b_cell_geneformer_v2_i4096.csv
+    v22_stage: Exp92_U5_i4096_ValGated
+  treg:
+    champion_fm: geneformer_v2
+    dx_r_Top50: 0.6181
+    dx_r_Top50_std: 0.0411
+    dx_r_Top50_cytokine: 0.6663
+    PDS_WithinSubtype: 0.6645
+    PDS_WithinSubtype_std: 0.0482
+    DEG_DirAcc: 0.8172
+    zero_drift: 0.0
+    bundle_size_mb: 16.645
+    lora_domain_path: adapters/treg/geneformer_v2/lora_domain.pt
+    lora_perturb_path: adapters/treg/geneformer_v2/lora_perturb_fold0.pt
+    calibrator_path: calibrators/treg/geneformer_v2/calibrator_fold0.pt
+    grn_csv: results/grn_treg_geneformer_v2_i4096.csv
+    v23_stage: Exp93_Tier1_i4096_ValGated
+    v23_kept_methods:
+    - i4096
+    - DirectionPreservingCal
+    - Val_Gated_Fusion
+  macrophage:
+    champion_fm: geneformer_v2
+    gate3_status: FALLBACK_LINEAGE_ADAPTER
+    dx_r_Top50: 0.4058
+    dx_r_Top50_std: 0.0362
+    b3_ridge_dx_r_Top50: 0.4232
+    PDS_WithinSubtype: 0.5083
+    DEG_DirAcc: 0.6958
+    zero_drift: 0.0
+    bundle_size_mb: 2.392
+    lora_domain_path: adapters/macrophage/geneformer_v2/lora_domain.pt
+    lora_perturb_path: adapters/cd14_mono/geneformer_v2/lora_perturb_fold0.pt
+    calibrator_path: calibrators/cd14_mono/geneformer_v2/calibrator_fold0.pt
+    grn_csv: results/grn_macrophage_geneformer_v2_i4096.csv
+    cross_modal_drug_bridge: true
+    drug_bridge_donor: cd14_mono
+    v24_stage: Exp94_Tier2_FALLBACK_LINEAGE_ADAPTER
+    fallback_donor_subtype: cd14_mono
+    secondary_arena: GSE168710_PrimaryMDM_8_Cytokines
+    secondary_dx_r_Top50: 0.707
+  vsmc:
+    champion_fm: geneformer_v2
+    gate3_status: FALLBACK_LINEAGE_ADAPTER
+    dx_r_Top50: 0.8814
+    dx_r_Top50_std: 0.0766
+    b3_ridge_dx_r_Top50: 0.8827
+    PDS_WithinSubtype: 0.3889
+    DEG_DirAcc: 0.9611
+    zero_drift: 0.0
+    bundle_size_mb: 2.392
+    lora_domain_path: adapters/vsmc/geneformer_v2/lora_domain.pt
+    lora_perturb_path: adapters/venous_ec/geneformer_v2/lora_perturb_fold0.pt
+    calibrator_path: calibrators/venous_ec/geneformer_v2/calibrator_fold0.pt
+    grn_csv: results/grn_vsmc_geneformer_v2_i4096.csv
+    cross_modal_drug_bridge: true
+    drug_bridge_donor: venous_ec
+    v24_stage: Exp94_Tier2_FALLBACK_LINEAGE_ADAPTER
+    fallback_donor_subtype: venous_ec
+  capillary_ec:
+    champion_fm: geneformer_v2
+    gate3_status: FALLBACK_LINEAGE_ADAPTER
+    dx_r_Top50: 0.7652
+    dx_r_Top50_std: 0.1862
+    b3_ridge_dx_r_Top50: 0.7633
+    PDS_WithinSubtype: 0.0
+    DEG_DirAcc: 0.8378
+    zero_drift: 0.0
+    bundle_size_mb: 2.392
+    lora_domain_path: adapters/capillary_ec/geneformer_v2/lora_domain.pt
+    lora_perturb_path: adapters/venous_ec/geneformer_v2/lora_perturb_fold0.pt
+    calibrator_path: calibrators/venous_ec/geneformer_v2/calibrator_fold0.pt
+    grn_csv: results/grn_capillary_ec_geneformer_v2_i4096.csv
+    cross_modal_drug_bridge: true
+    drug_bridge_donor: venous_ec
+    v24_stage: Exp94_Tier2_FALLBACK_LINEAGE_ADAPTER
+    fallback_donor_subtype: venous_ec
+  pericyte:
+    champion_fm: geneformer_v2
+    gate3_status: FALLBACK_LINEAGE_ADAPTER
+    dx_r_Top50: 0.4299
+    dx_r_Top50_std: 0.2881
+    b3_ridge_dx_r_Top50: 0.4919
+    PDS_WithinSubtype: 0.3333
+    DEG_DirAcc: 0.9533
+    zero_drift: 0.0
+    bundle_size_mb: 2.392
+    lora_domain_path: adapters/pericyte/geneformer_v2/lora_domain.pt
+    lora_perturb_path: adapters/venous_ec/geneformer_v2/lora_perturb_fold0.pt
+    calibrator_path: calibrators/venous_ec/geneformer_v2/calibrator_fold0.pt
+    grn_csv: results/grn_pericyte_geneformer_v2_i4096.csv
+    cross_modal_drug_bridge: true
+    drug_bridge_donor: venous_ec
+    v24_stage: Exp94_Tier2_FALLBACK_LINEAGE_ADAPTER
+    fallback_donor_subtype: venous_ec
+recommended_stage2_backbone: geneformer_v2
+hierarchical_routing_families:
+  t_family:
+  - cd4_t
+  - cd8_t
+  - treg
+  vascular_ec_family:
+  - arterial_ec
+  - venous_ec
+  - capillary_ec
+  mono_macrophage_family:
+  - cd14_mono
+  - macrophage

@@ -1,0 +1,7 @@
+lambda_crit,Gstar_HG_only,Gstar_plus_Hypoxia,Gstar_plus_Cytokines,Gstar_4Axis,delta_Gstar_4Axis_vs_HG,monotonic_collapse
+1.1,6.183,5.812,5.641,5.605,-0.578,True
+1.15,6.463,6.052,5.742,5.657,-0.806,True
+1.25,7.029,6.465,6.186,5.911,-1.118,True
+1.4,8.222,7.116,6.792,6.35,-1.872,True
+1.6,12.5,8.996,8.178,7.002,-5.498,True
+1.8,12.5,12.5,12.5,12.5,0.0,True
